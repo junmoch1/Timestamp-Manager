@@ -1,7 +1,7 @@
 {
   "format": "video-quote-collection",
   "version": 1,
-  "exportedAt": "2026-12-09T14:24:24.518Z",
+  "exportedAt": "2026-12-09T15:35:47.784Z",
   "videos": [
     {
       "id": "12323d85-e60e-4b2e-85e8-5f121f07908d",
@@ -13,6 +13,76 @@
           "id": "c9d71242-39f5-4d3c-9586-30376bfc5ec9",
           "seconds": 1276,
           "quote": "メッサムラムラ"
+        },
+        {
+          "id": "8d3460ba-dd04-4eaa-b3f1-7a8bb2dd08a0",
+          "seconds": 1164,
+          "quote": "ムラムラムラムラ"
+        }
+      ]
+    },
+    {
+      "id": "db03b000-7064-4450-bff5-162d3d988cd5",
+      "videoId": "DGlJH5Rxj6s",
+      "url": "https://www.youtube.com/watch?v=DGlJH5Rxj6s",
+      "title": "ヒカキンTV登録者400万人突破の瞬間と日本のYouTubeのヤバさついて語る",
+      "quotes": [
+        {
+          "id": "0fff5ff2-2f45-44c5-b00e-4479a8f8f99f",
+          "seconds": 285,
+          "quote": "4545"
+        }
+      ]
+    },
+    {
+      "id": "15eec3ae-aa3c-482e-a804-e3cc50cec352",
+      "videoId": "m6q7kz2ePhU",
+      "url": "https://www.youtube.com/watch?v=m6q7kz2ePhU",
+      "title": "【スプラトゥーン２】先行試射会２日目！目指せ10キル！【ヒカキンゲームズ】【Splatoon2】",
+      "quotes": [
+        {
+          "id": "da0794fe-5ec8-4ae9-9a3e-9d28a9f7d713",
+          "seconds": 753,
+          "quote": "パンパンパンパンパンパン！パンパン！スーパーパンパンボム"
+        }
+      ]
+    },
+    {
+      "id": "c35c0fe0-8396-4532-bd7c-7e59274729df",
+      "videoId": "HY6tF1cEUlw",
+      "url": "https://www.youtube.com/watch?v=HY6tF1cEUlw",
+      "title": "【スプラトゥーン２】サンリオフェス！ポムポムプリンでマイメロぶっ倒したるわwww【ヒカキンゲームズ】",
+      "quotes": [
+        {
+          "id": "00abb547-066c-441b-a92f-f45daa3dd3c6",
+          "seconds": 573,
+          "quote": "ムクムクムクムク"
+        }
+      ]
+    },
+    {
+      "id": "7a9a8e13-3980-43c1-a48c-059ebb1ef3af",
+      "videoId": "7k6ITmEJnGc",
+      "url": "https://www.youtube.com/watch?v=7k6ITmEJnGc",
+      "title": "【青鬼2 たけし編】ヒカキンの実況プレイ Part1【ホラーゲーム】",
+      "quotes": [
+        {
+          "id": "16f1edb0-c735-4b14-8320-cadee80fd23d",
+          "seconds": 579,
+          "quote": "ローション！？"
+        }
+      ]
+    },
+    {
+      "id": "514152cd-af02-498c-9cbe-e14ceee3cd6e",
+      "videoId": "bxYBwUEUljc",
+      "url": "https://www.youtube.com/watch?v=bxYBwUEUljc",
+      "title": "リアルきのこの山 作ってみた！",
+      "quotes": [
+        {
+          "id": "dde60232-68da-4941-90f3-67d84a1eb4a4",
+          "seconds": 173,
+          "quote": "タタナイ！"
         }
       ]
     }
