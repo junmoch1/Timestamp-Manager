@@ -128,6 +128,16 @@
       .quote-text { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
       .quote-delete { flex: 0 0 auto; padding: 0 9px; }
       footer { margin-top: 22px; color: #8993a6; font-size: 11px; text-align: center; }
+      .sample-section { max-width: 560px; margin: 26px auto 0; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); text-align: left; }
+      .sample-section h2 { margin: 0 0 10px; font-size: 15px; }
+      .sample-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .sample-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; }
+      .sample-name { min-width: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 700; }
+      .sample-apply { flex: 0 0 auto; }
+      .sample-help { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+      .reset-section { max-width: 560px; margin: 14px auto 0; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); text-align: left; }
+      .reset-section h2 { margin: 0 0 6px; font-size: 15px; }
+      .reset-help { margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 
       body.dark {
         color-scheme: dark;
@@ -281,7 +291,23 @@
           </div>
         </section>
       </section>
-      <footer>コレクションとセリフはこのブラウザー内に保存されます。YouTube動画の再生にはインターネット接続が必要です。</footer>
+      <section class="reset-section" aria-labelledby="reset-heading">
+        <h2 id="reset-heading">データのリセット</h2>
+        <p class="reset-help">保存済みの動画とタイムスタンプをすべて削除します。</p>
+        <button id="reset-collection-button" class="button button-danger" type="button">初期状態に戻す</button>
+      </section>
+      <section class="sample-section" aria-labelledby="sample-heading">
+        <h2 id="sample-heading">サンプルJSON</h2>
+        <ul class="sample-list" aria-label="適用できるサンプル">
+          <li class="sample-item">
+            <span class="sample-name">syamuさん</span>
+            <button class="button button-primary sample-apply" type="button" data-sample-file="syamu.json">適用</button>
+          </li>
+        </ul>
+        <p id="sample-status" class="data-status" role="status" aria-live="polite"></p>
+        <p class="sample-help">同じフォルダーのJSONファイルを読み込みます。読み込み方法は上部の設定に従い、上書き時は確認が表示されます。</p>
+      </section>
+      <footer><p>コレクションとセリフはこのブラウザー内に保存されます。YouTube動画の再生にはインターネット接続が必要です。</p></footer>
     </main>
 
     <script>
@@ -303,6 +329,7 @@
       const importFileInput = document.querySelector("#import-file");
       const importModeSelect = document.querySelector("#import-mode");
       const dataStatus = document.querySelector("#data-status");
+      const sampleStatus = document.querySelector("#sample-status");
       const searchInput = document.querySelector("#quote-search");
       const searchDropdown = document.querySelector("#search-dropdown");
       const searchCount = document.querySelector("#search-count");
@@ -954,6 +981,33 @@
           ));
       }
 
+      function resetCollection() {
+        if (!window.confirm("保存済みの動画とタイムスタンプをすべて削除して、初期状態に戻しますか？")) {
+          setDataStatus("リセットをキャンセルしました。データに変更はありません。");
+          return;
+        }
+
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          setSaveStatus("リセットできませんでした。ブラウザーのストレージ設定をご確認ください。", true);
+          setDataStatus("保存データを削除できませんでした。画面の内容は変更していません。", true);
+          console.error("Could not reset the video collection in localStorage.", error);
+          return;
+        }
+
+        cancelVideoEdit();
+        cancelQuoteEdit();
+        videos = [];
+        selectedVideoId = null;
+        searchInput.value = "";
+        updateSearchResults();
+        renderVideoList();
+        renderSelectedVideo();
+        setSaveStatus("コレクションを初期状態に戻しました。");
+        setDataStatus("動画とタイムスタンプをすべて削除しました。");
+      }
+
       function loadCollection() {
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
@@ -1391,6 +1445,27 @@
         setDataStatus("読み込むJSONファイルを選択してください。");
         importFileInput.click();
       });
+      document.querySelectorAll(".sample-apply").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const sampleFile = button.dataset.sampleFile;
+          sampleStatus.textContent = `${sampleFile}を読み込んでいます…`;
+          sampleStatus.removeAttribute("data-error");
+          try {
+            const response = await fetch(sampleFile);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            await importCollectionFile(await response.blob());
+            sampleStatus.textContent = dataStatus.textContent;
+            if (dataStatus.hasAttribute("data-error")) sampleStatus.setAttribute("data-error", "true");
+          } catch (error) {
+            const message = `${sampleFile}を読み込めません。同じフォルダーに置き、Webサーバー経由でページを開いてください。`;
+            setDataStatus(message, true);
+            sampleStatus.textContent = message;
+            sampleStatus.setAttribute("data-error", "true");
+            console.error(`Could not load sample collection ${sampleFile}.`, error);
+          }
+        });
+      });
+      document.querySelector("#reset-collection-button").addEventListener("click", resetCollection);
       importFileInput.addEventListener("change", async () => {
         const file = importFileInput.files?.[0];
         importFileInput.value = "";

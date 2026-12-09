@@ -1,0 +1,63 @@
+{
+  "format": "video-quote-collection",
+  "version": 1,
+  "exportedAt": "2026-12-09T12:39:08.109Z",
+  "videos": [
+    {
+      "id": "792dadd2-22af-4530-920d-4802eef51b65",
+      "videoId": "kTQy3iBj28A",
+      "url": "https://www.youtube.com/watch?v=kTQy3iBj28A",
+      "title": "【syamu_game】食レポ・オリジナルメニュー　単品動画まとめ",
+      "quotes": [
+        {
+          "id": "e79fd8e2-5429-4911-80b4-8880074dc335",
+          "seconds": 628,
+          "quote": "食品レビュー復活おめでとう"
+        },
+        {
+          "id": "955b7ee3-0a55-45b8-80af-4bc68e09e37d",
+          "seconds": 1582,
+          "quote": "ラッキーセブン"
+        },
+        {
+          "id": "0bd5625b-77da-4a82-87ff-6f8916493809",
+          "seconds": 17263,
+          "quote": "開かないじゃないかよ！"
+        },
+        {
+          "id": "6d73d14c-be66-4b64-97f9-2ad1f969ce50",
+          "seconds": 2341,
+          "quote": "めちゃめちゃ美味いやんこれ"
+        },
+        {
+          "id": "ae9c1756-02db-4d08-a4bb-6650f530e841",
+          "seconds": 4672,
+          "quote": "カメラアングルチェンジ"
+        },
+        {
+          "id": "62636c41-210e-4bac-816c-91d4bbe9015a",
+          "seconds": 4689,
+          "quote": "EMIAL(イーミアル)"
+        },
+        {
+          "id": "9f9f0766-86f5-4c92-9519-1410664c735f",
+          "seconds": 4716,
+          "quote": "笑みある時間を(おかし)"
+        }
+      ]
+    },
+    {
+      "id": "f1a510a2-a756-4970-a560-7237c6010848",
+      "videoId": "W3NIiXDjx9c",
+      "url": "https://www.youtube.com/watch?v=W3NIiXDjx9c",
+      "title": "【syamu_game】トーク・実写系　単品動画まとめ",
+      "quotes": [
+        {
+          "id": "79e39e0d-7da5-4798-bcc6-86960e8fd424",
+          "seconds": 50,
+          "quote": "参加者は誰一人来ませんでした"
+        }
+      ]
+    }
+  ]
+}
