@@ -865,12 +865,24 @@
               }))
             }))
           };
+          const date = payload.exportedAt.slice(0, 10);
+          const defaultFileName = `Timestamp-Manager-${date}.json`;
+          const requestedFileName = window.prompt("保存するファイル名を入力してください（.jsonは省略できます）", defaultFileName);
+          if (requestedFileName === null) {
+            setDataStatus("書き出しをキャンセルしました。");
+            return;
+          }
+          const fileName = requestedFileName.trim();
+          if (!fileName || /[\u0000-\u001f\u007f<>:"\/\\|?*]/.test(fileName) || /[. ]$/.test(fileName)) {
+            setDataStatus("ファイル名が空か、使用できない文字が含まれています。", true);
+            return;
+          }
+          const downloadFileName = /\.json$/i.test(fileName) ? fileName : `${fileName}.json`;
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
           const objectUrl = URL.createObjectURL(blob);
           const link = document.createElement("a");
-          const date = payload.exportedAt.slice(0, 10);
           link.href = objectUrl;
-          link.download = `Timestamp-Manager-${date}.json`;
+          link.download = downloadFileName;
           document.body.append(link);
           link.click();
           link.remove();
