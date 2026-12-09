@@ -1,0 +1,20 @@
+{
+  "format": "video-quote-collection",
+  "version": 1,
+  "exportedAt": "2026-12-09T14:24:24.518Z",
+  "videos": [
+    {
+      "id": "12323d85-e60e-4b2e-85e8-5f121f07908d",
+      "videoId": "mrRyctVgkXU",
+      "url": "https://www.youtube.com/watch?v=mrRyctVgkXU",
+      "title": "【マインクラフト】神回過ぎる！メッサムラムラ！変な意味じゃないよ【ヒカキンのマイクラ実況 Part226】【ヒカクラ】",
+      "quotes": [
+        {
+          "id": "c9d71242-39f5-4d3c-9586-30376bfc5ec9",
+          "seconds": 1276,
+          "quote": "メッサムラムラ"
+        }
+      ]
+    }
+  ]
+}
