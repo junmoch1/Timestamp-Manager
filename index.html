@@ -1,0 +1,1425 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="好きなYouTube動画とセリフを集める、自分だけの動画コレクション。">
+    <title>Timestamp Manager</title>
+    <style>
+      :root {
+        font-family: Inter, "Noto Sans JP", "Yu Gothic UI", sans-serif;
+        color: #20243a;
+        background: #f5f6fb;
+        --surface: #fff;
+        --muted: #70768b;
+        --border: #e5e7f0;
+        --accent: #6254d9;
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 38px 24px;
+      }
+
+      button, input, select { font: inherit; }
+      button { cursor: pointer; }
+      button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgb(98 84 217 / 28%); outline-offset: 2px; }
+
+      .page { width: min(100%, 1280px); margin: 0 auto; }
+      .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 36px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 750; }
+      .brand-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 12px; color: white; background: var(--accent); }
+      .status { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 12px; }
+      .status[data-error="true"] { border-color: #f1c2c8; color: #b42335; }
+
+      .intro { max-width: 700px; margin-bottom: 28px; }
+      .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+      h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); letter-spacing: -.045em; line-height: 1.15; }
+      .intro-copy { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+      .search-area { position: relative; z-index: 5; margin-bottom: 20px; }
+      .search-area label { margin-bottom: 8px; }
+      .search-input { min-height: 46px !important; padding: 0 14px 0 42px !important; border-radius: 12px !important; box-shadow: 0 8px 26px rgb(34 47 86 / 6%); }
+      .search-icon { position: absolute; top: 36px; left: 14px; color: var(--muted); font-size: 16px; pointer-events: none; }
+      .search-dropdown { position: absolute; top: 100%; right: 0; left: 0; z-index: 10; max-height: 380px; margin-top: 6px; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 18px 48px rgb(24 33 60 / 18%); }
+      .search-count { margin: 0; padding: 11px 14px 8px; color: var(--muted); font-size: 11px; }
+      .search-results { max-height: 330px; margin: 0; padding: 0 7px 7px; overflow: auto; list-style: none; }
+      .search-option { padding: 11px 12px; border-radius: 9px; cursor: pointer; }
+      .search-option:hover, .search-option[aria-selected="true"] { background: #f2f0ff; }
+      .search-result-heading { display: flex; align-items: baseline; gap: 9px; margin-bottom: 4px; }
+      .search-result-title { min-width: 0; overflow: hidden; font-size: 12px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+      .search-result-time { flex: 0 0 auto; color: var(--accent); font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+      .search-result-quote { display: block; color: var(--muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+      .search-highlight { border-radius: 2px; color: #382aa2; background: #e7e2ff; font-weight: 750; }
+      .search-empty { margin: 0; padding: 8px 14px 14px; color: var(--muted); font-size: 12px; }
+      .workspace { display: grid; grid-template-columns: minmax(270px, .8fr) minmax(0, 1.65fr); align-items: start; gap: 18px; }
+      .panel { min-width: 0; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 16px 45px rgb(34 47 86 / 7%); }
+      .panel-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+      .icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: var(--accent); background: #eeecff; font-size: 18px; }
+      h2 { margin: 0 0 4px; font-size: 17px; }
+      .panel-copy { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+      label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 700; }
+      input[type="text"], input[type="url"], input[type="search"] { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid var(--border); border-radius: 10px; color: inherit; background: var(--surface); }
+      .field { min-width: 0; }
+      .field + .field { margin-top: 12px; }
+      .field-hint { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+      .data-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0 0 10px; }
+      .data-tools .button { min-height: 36px; padding: 0 7px; font-size: 11px; }
+      .import-mode { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 9px; margin-bottom: 5px; }
+      .import-mode label { margin: 0; }
+      .import-mode select { width: 100%; min-height: 36px; padding: 0 9px; border: 1px solid var(--border); border-radius: 9px; color: inherit; background: var(--surface); font-size: 12px; }
+      .data-help { margin: 0 0 8px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+      .data-status { min-height: 0; margin: 0 0 12px; color: var(--muted); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+      .data-status[data-error="true"] { color: #b42335; }
+      .button { min-height: 40px; padding: 0 13px; border: 1px solid var(--border); border-radius: 10px; color: #34415b; background: var(--surface); font-size: 13px; font-weight: 700; }
+      .button:hover { border-color: #c9c4fa; background: #f8f7ff; }
+      .button-primary { border-color: var(--accent); color: #fff; background: var(--accent); }
+      .button-primary:hover { border-color: #5143c5; background: #5143c5; }
+      .button-danger { color: #a52c3b; }
+      .form-actions { display: flex; gap: 8px; margin-top: 13px; }
+      .form-actions .button-primary { flex: 1; }
+      .form-error { min-height: 18px; margin: 8px 0 0; color: #b42335; font-size: 12px; line-height: 1.5; }
+      .list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 23px 0 10px; }
+      .list-heading h2 { margin: 0; font-size: 14px; }
+      .count { color: var(--muted); font-size: 11px; }
+      .collection-list, .quote-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+      .collection-item { display: flex; align-items: stretch; gap: 7px; min-width: 0; }
+      .collection-select { display: flex; flex: 1; min-width: 0; align-items: center; gap: 11px; padding: 9px; border: 1px solid var(--border); border-radius: 12px; color: inherit; background: var(--surface); text-align: left; }
+      .collection-select:hover { border-color: #c9c4fa; background: #f8f7ff; }
+      .collection-select[aria-pressed="true"] { border-color: var(--accent); background: #f2f0ff; box-shadow: inset 3px 0 var(--accent); }
+      .thumbnail { flex: 0 0 82px; width: 82px; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; background: #25283a; }
+      .collection-meta { display: grid; min-width: 0; gap: 4px; }
+      .collection-title { overflow: hidden; font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+      .collection-subtitle { color: var(--muted); font-size: 11px; }
+      .collection-actions, .quote-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; }
+      .collection-actions .button, .quote-actions .button { min-height: 34px; padding: 0 7px; font-size: 11px; }
+      .empty-state { padding: 18px 12px; border: 1px dashed var(--border); border-radius: 11px; color: var(--muted); font-size: 12px; line-height: 1.65; text-align: center; }
+      .empty-detail { display: grid; min-height: 410px; place-content: center; justify-items: center; padding: 30px; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); text-align: center; }
+      .empty-detail-icon { display: grid; width: 54px; height: 54px; margin-bottom: 14px; place-items: center; border-radius: 18px; color: var(--accent); background: #eeecff; font-size: 23px; }
+      .empty-detail strong { margin-bottom: 6px; color: inherit; font-size: 16px; }
+      .empty-detail p { max-width: 320px; margin: 0; font-size: 13px; line-height: 1.65; }
+
+      .selected-video { min-width: 0; }
+      .selected-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+      .selected-heading h2 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+      .video-link { flex: 0 0 auto; color: var(--accent); font-size: 12px; font-weight: 700; text-decoration: none; }
+      .video-link:hover { text-decoration: underline; }
+      .video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #111; }
+      .video-frame iframe, .video-frame > div { display: block; width: 100%; height: 100%; border: 0; }
+      .player-status, .storage-status { min-height: 18px; margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+      #player-status[data-error="true"] { color: #b42335; font-weight: 650; }
+      .quote-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+      .quote-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .quote-section-heading h3 { margin: 0; font-size: 15px; }
+      .quote-form { display: grid; grid-template-columns: minmax(120px, .65fr) minmax(0, 1.6fr) auto; align-items: end; gap: 10px; }
+      .quote-form .field + .field { margin-top: 0; }
+      .quote-form .button { white-space: nowrap; }
+      .quote-form-actions { display: flex; gap: 7px; }
+      .quote-form-actions .button-primary { flex: 1; }
+      .quote-item { display: flex; min-width: 0; align-items: stretch; gap: 7px; }
+      .quote-select { display: flex; flex: 1; min-width: 0; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; color: inherit; background: var(--surface); text-align: left; }
+      .quote-select:hover { border-color: #c9c4fa; background: #f8f7ff; }
+      .quote-time { flex: 0 0 auto; color: var(--accent); font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
+      .quote-text { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+      .quote-delete { flex: 0 0 auto; padding: 0 9px; }
+      footer { margin-top: 22px; color: #8993a6; font-size: 11px; text-align: center; }
+
+      body.dark {
+        color-scheme: dark;
+        color: #e9edfa;
+        background: #151927;
+        --surface: #202638;
+        --muted: #a4aec4;
+        --border: #343d52;
+        --accent: #a79cff;
+      }
+
+      body.dark .icon, body.dark .empty-detail-icon { background: #34304f; }
+      body.dark .collection-select[aria-pressed="true"] { background: #2d2947; }
+      body.dark .search-option:hover, body.dark .search-option[aria-selected="true"] { background: #2d2947; }
+      body.dark .search-highlight { color: #f1edff; background: #514887; }
+      body.dark .button { color: #e9edfa; }
+      body.dark .button-primary { color: #17152a; }
+      body.dark .button-danger, body.dark .form-error, body.dark #player-status[data-error="true"], body.dark .status[data-error="true"] { color: #ff9da9; }
+      body.dark .data-status[data-error="true"] { color: #ff9da9; }
+
+      @media (max-width: 900px) {
+        body { padding: 28px 16px; }
+        .workspace { grid-template-columns: minmax(240px, .85fr) minmax(0, 1.3fr); gap: 12px; }
+        .panel { padding: 18px; }
+        .quote-form { grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr); }
+        .quote-form .button { grid-column: 1 / -1; width: 100%; }
+        .quote-form-actions { grid-column: 1 / -1; }
+      }
+
+      @media (max-width: 700px) {
+        .header { margin-bottom: 28px; }
+        .workspace { grid-template-columns: 1fr; }
+        .empty-detail { min-height: 240px; }
+        .quote-form { grid-template-columns: 1fr; }
+        .quote-form .button { grid-column: auto; }
+        .quote-form-actions { grid-column: auto; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">☆</span><span>Timestamp Manager</span></div>
+        <span id="save-status" class="status" role="status" aria-live="polite">このブラウザーに保存</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"></p>
+        <h1 id="page-title">タイムスタンプ管理マン</h1>
+        <p class="intro-copy"></p>
+      </section>
+
+      <section class="search-area" aria-label="セリフ検索">
+        <label for="quote-search">セリフを検索</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="quote-search" class="search-input" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-results" placeholder="セリフの一部を入力…" autocomplete="off">
+        <div id="search-dropdown" class="search-dropdown" hidden>
+          <p id="search-count" class="search-count" role="status" aria-live="polite"></p>
+          <ul id="search-results" class="search-results" role="listbox" aria-label="検索候補"></ul>
+          <p id="search-empty" class="search-empty" hidden>一致するセリフはありません。</p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="動画コレクション">
+        <aside class="panel" aria-labelledby="collection-title">
+          <div class="panel-heading">
+            <span class="icon" aria-hidden="true">▣</span>
+            <div><h2 id="collection-title">動画コレクション</h2><p class="panel-copy">YouTubeのURL及びタイトルを登録します。</p></div>
+          </div>
+          <div class="data-tools" aria-label="コレクションデータの操作">
+            <button id="export-button" class="button" type="button">データを書き出す</button>
+            <button id="import-button" class="button" type="button">データを読み込む</button>
+            <input id="import-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <div class="import-mode">
+            <label for="import-mode">読み込み方法</label>
+            <select id="import-mode">
+              <option value="replace">上書き</option>
+              <option value="append">既存データに追加</option>
+            </select>
+          </div>
+          <p class="data-help">追加では動画IDが同じ動画にセリフを統合し、同じ時刻・本文のセリフはスキップします。</p>
+          <p id="data-status" class="data-status" role="status" aria-live="polite"></p>
+          <form id="video-form" novalidate>
+            <div class="field">
+              <label for="video-url">YouTube URL</label>
+              <input id="video-url" type="text" placeholder="youtu.be/..." autocomplete="off" required>
+              <p class="field-hint"></p>
+            </div>
+            <div class="field">
+              <label for="video-title">タイトル</label>
+              <input id="video-title" type="text" maxlength="100" placeholder="動画のタイトル" autocomplete="off" required>
+            </div>
+            <div class="form-actions">
+              <button id="video-submit" class="button button-primary" type="submit">動画を追加</button>
+              <button id="video-cancel" class="button" type="button" hidden>キャンセル</button>
+            </div>
+            <p id="video-error" class="form-error" role="alert"></p>
+          </form>
+
+          <div class="list-heading">
+            <h2>登録済みの動画</h2>
+            <span id="video-count" class="count">0本</span>
+          </div>
+          <ul id="video-list" class="collection-list" aria-label="登録済み動画"></ul>
+        </aside>
+
+        <section class="panel" aria-label="選択中の動画とセリフ">
+          <div id="detail-empty" class="empty-detail">
+            <span class="empty-detail-icon" aria-hidden="true">▶</span>
+            <strong></strong>
+            <p>左側から動画を選択するか、新しいYouTube動画を登録してください。動画ごとのセリフメモがここに表示されます。</p>
+          </div>
+
+          <div id="selected-video" class="selected-video" hidden>
+            <div class="selected-heading">
+              <h2 id="selected-title"></h2>
+              <a id="video-link" class="video-link" target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a>
+            </div>
+            <div id="player-host" class="video-frame"></div>
+            <p id="player-status" class="player-status" role="status" aria-live="polite">プレーヤーを準備しています…</p>
+
+            <section class="quote-section" aria-labelledby="quote-heading">
+              <div class="quote-section-heading">
+                <h3 id="quote-heading">タイムスタンプ</h3>
+                <span id="quote-count" class="count">0件</span>
+              </div>
+              <form id="quote-form" novalidate>
+                <div class="quote-form">
+                  <div class="field">
+                    <label for="timestamp">再生時間</label>
+                    <input id="timestamp" type="text" inputmode="numeric" placeholder="00:00:00" autocomplete="off" required>
+                  </div>
+                  <div class="field">
+                    <label for="quote">セリフ</label>
+                    <input id="quote" type="text" maxlength="300" placeholder="ここにテキストを入力" autocomplete="off" required>
+                  </div>
+                  <div class="quote-form-actions">
+                    <button id="quote-submit" class="button button-primary" type="submit">セリフを追加</button>
+                    <button id="quote-cancel" class="button" type="button" hidden>キャンセル</button>
+                  </div>
+                </div>
+                <p id="quote-error" class="form-error" role="alert"></p>
+              </form>
+              <ul id="quote-list" class="quote-list" aria-label="この動画のセリフ一覧"></ul>
+            </section>
+          </div>
+        </section>
+      </section>
+      <footer>コレクションとセリフはこのブラウザー内に保存されます。YouTube動画の再生にはインターネット接続が必要です。</footer>
+    </main>
+
+    <script>
+      const STORAGE_KEY = "video-quote-collection:v1";
+      const EXPORT_FORMAT = "video-quote-collection";
+      const EXPORT_VERSION = 1;
+      const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
+      const videoForm = document.querySelector("#video-form");
+      const videoUrlInput = document.querySelector("#video-url");
+      const videoTitleInput = document.querySelector("#video-title");
+      const videoError = document.querySelector("#video-error");
+      const videoSubmit = document.querySelector("#video-submit");
+      const videoCancel = document.querySelector("#video-cancel");
+      const videoList = document.querySelector("#video-list");
+      const videoCount = document.querySelector("#video-count");
+      const saveStatus = document.querySelector("#save-status");
+      const exportButton = document.querySelector("#export-button");
+      const importButton = document.querySelector("#import-button");
+      const importFileInput = document.querySelector("#import-file");
+      const importModeSelect = document.querySelector("#import-mode");
+      const dataStatus = document.querySelector("#data-status");
+      const searchInput = document.querySelector("#quote-search");
+      const searchDropdown = document.querySelector("#search-dropdown");
+      const searchCount = document.querySelector("#search-count");
+      const searchResultsList = document.querySelector("#search-results");
+      const searchEmpty = document.querySelector("#search-empty");
+      const detailEmpty = document.querySelector("#detail-empty");
+      const selectedVideoPanel = document.querySelector("#selected-video");
+      const selectedTitle = document.querySelector("#selected-title");
+      const videoLink = document.querySelector("#video-link");
+      const playerHost = document.querySelector("#player-host");
+      const playerStatus = document.querySelector("#player-status");
+      const quoteForm = document.querySelector("#quote-form");
+      const timestampInput = document.querySelector("#timestamp");
+      const quoteInput = document.querySelector("#quote");
+      const quoteError = document.querySelector("#quote-error");
+      const quoteSubmit = document.querySelector("#quote-submit");
+      const quoteCancel = document.querySelector("#quote-cancel");
+      const quoteList = document.querySelector("#quote-list");
+      const quoteCount = document.querySelector("#quote-count");
+      let videos = [];
+      let selectedVideoId = null;
+      let player = null;
+      let playerVideoId = null;
+      let playerReady = false;
+      let youtubeApiReady = false;
+      let pendingSeek = null;
+      let playerErrorCode = null;
+      let editingVideoId = null;
+      let editingQuoteId = null;
+      let editingQuoteVideoId = null;
+      let searchResults = [];
+      let activeSearchIndex = -1;
+
+      function createId() {
+        return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      }
+
+      function parseYouTubeVideoId(value) {
+        const input = value.trim();
+        if (VIDEO_ID_PATTERN.test(input)) return input;
+        if (!input) return null;
+
+        let candidate = input;
+        if (/^(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)(?:\/|$)/i.test(candidate)) {
+          candidate = `https://${candidate}`;
+        }
+
+        let url;
+        try {
+          url = new URL(candidate);
+        } catch {
+          return null;
+        }
+        if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+
+        const host = url.hostname.toLowerCase();
+        const shortHost = host === "youtu.be";
+        const youtubeHosts = new Set([
+          "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com",
+          "youtube-nocookie.com", "www.youtube-nocookie.com"
+        ]);
+        if (!shortHost && !youtubeHosts.has(host)) return null;
+
+        let id = null;
+        if (shortHost) {
+          id = url.pathname.split("/").filter(Boolean)[0] || null;
+        } else if (url.pathname === "/watch") {
+          id = url.searchParams.get("v");
+        } else {
+          const match = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/);
+          id = match ? match[1] : null;
+        }
+        return id && VIDEO_ID_PATTERN.test(id) ? id : null;
+      }
+
+      function parseTimestamp(value) {
+        const input = value.trim();
+        if (/^\d+$/.test(input)) {
+          const seconds = Number(input);
+          return Number.isSafeInteger(seconds) ? seconds : null;
+        }
+        const minuteSecond = input.match(/^(\d{1,2}):(\d{2})$/);
+        if (minuteSecond) {
+          const minutes = Number(minuteSecond[1]);
+          const secondsPart = Number(minuteSecond[2]);
+          if (minutes >= 60 || secondsPart >= 60) return null;
+          return minutes * 60 + secondsPart;
+        }
+
+        const hourMinuteSecond = input.match(/^(\d+):(\d{2}):(\d{2})$/);
+        if (!hourMinuteSecond) return null;
+        const hours = Number(hourMinuteSecond[1]);
+        const minutes = Number(hourMinuteSecond[2]);
+        const secondsPart = Number(hourMinuteSecond[3]);
+        if (!Number.isSafeInteger(hours) || minutes >= 60 || secondsPart >= 60) return null;
+        const seconds = hours * 3600 + minutes * 60 + secondsPart;
+        return Number.isSafeInteger(seconds) ? seconds : null;
+      }
+
+      function formatTimestamp(seconds) {
+        const wholeSeconds = Math.floor(seconds);
+        if (wholeSeconds >= 3600) {
+          const hours = Math.floor(wholeSeconds / 3600);
+          const minutes = Math.floor((wholeSeconds % 3600) / 60);
+          return `${hours}:${String(minutes).padStart(2, "0")}:${String(wholeSeconds % 60).padStart(2, "0")}`;
+        }
+        const minutes = Math.floor(wholeSeconds / 60);
+        return `${minutes}:${String(wholeSeconds % 60).padStart(2, "0")}`;
+      }
+
+      function normalizeSearchText(value) {
+        const input = String(value ?? "");
+        let text = "";
+        const ranges = [];
+        let pendingSpace = null;
+        for (let index = 0; index < input.length;) {
+          const character = String.fromCodePoint(input.codePointAt(index));
+          const end = index + character.length;
+          if (/\s/u.test(character)) {
+            if (text) {
+              if (pendingSpace) pendingSpace.end = end;
+              else pendingSpace = { start: index, end };
+            }
+          } else {
+            if (pendingSpace) {
+              text += " ";
+              ranges.push([pendingSpace.start, pendingSpace.end]);
+              pendingSpace = null;
+            }
+            const lowered = character.toLowerCase();
+            text += lowered;
+            for (let offset = 0; offset < lowered.length; offset += 1) {
+              ranges.push([index, end]);
+            }
+          }
+          index = end;
+        }
+        return { text, ranges };
+      }
+
+      function findSearchMatch(text, query) {
+        const normalizedText = normalizeSearchText(text);
+        const normalizedQuery = normalizeSearchText(query).text;
+        if (!normalizedQuery) return null;
+        const startIndex = normalizedText.text.indexOf(normalizedQuery);
+        if (startIndex < 0) return null;
+        const firstRange = normalizedText.ranges[startIndex];
+        const lastRange = normalizedText.ranges[startIndex + normalizedQuery.length - 1];
+        return { start: firstRange[0], end: lastRange[1] };
+      }
+
+      function appendSearchHighlight(container, text, query) {
+        const match = findSearchMatch(text, query);
+        if (!match) {
+          container.textContent = text;
+          return;
+        }
+        if (match.start > 0) {
+          const prefix = document.createElement("span");
+          prefix.textContent = text.slice(0, match.start);
+          container.append(prefix);
+        }
+        const highlight = document.createElement("span");
+        highlight.className = "search-highlight";
+        highlight.textContent = text.slice(match.start, match.end);
+        container.append(highlight);
+        if (match.end < text.length) {
+          const suffix = document.createElement("span");
+          suffix.textContent = text.slice(match.end);
+          container.append(suffix);
+        }
+      }
+
+      function collectSearchResults(query) {
+        const normalizedQuery = normalizeSearchText(query).text;
+        if (!normalizedQuery) return [];
+        const results = [];
+        videos.forEach((video) => {
+          video.quotes.slice().sort((left, right) => left.seconds - right.seconds).forEach((entry) => {
+            if (normalizeSearchText(entry.quote).text.includes(normalizedQuery)) {
+              results.push({
+                collectionId: video.id,
+                quoteId: entry.id,
+                title: video.title,
+                seconds: entry.seconds,
+                quote: entry.quote
+              });
+            }
+          });
+        });
+        return results;
+      }
+
+      function closeSearchSuggestions() {
+        searchDropdown.hidden = true;
+        searchInput.setAttribute("aria-expanded", "false");
+        searchInput.removeAttribute("aria-activedescendant");
+        activeSearchIndex = -1;
+      }
+
+      function updateActiveSearchOption() {
+        const options = searchResultsList.querySelectorAll('[role="option"]');
+        options.forEach((option, index) => {
+          const isActive = index === activeSearchIndex;
+          option.setAttribute("aria-selected", String(isActive));
+          if (isActive) {
+            searchInput.setAttribute("aria-activedescendant", option.id);
+            option.scrollIntoView?.({ block: "nearest" });
+          }
+        });
+        if (activeSearchIndex < 0) searchInput.removeAttribute("aria-activedescendant");
+      }
+
+      function updateSearchResults() {
+        const query = normalizeSearchText(searchInput.value).text;
+        if (!query) {
+          searchResults = [];
+          searchCount.textContent = "";
+          searchResultsList.replaceChildren();
+          searchResultsList.hidden = false;
+          searchEmpty.hidden = true;
+          closeSearchSuggestions();
+          return;
+        }
+
+        searchResults = collectSearchResults(query);
+        activeSearchIndex = -1;
+        searchResultsList.replaceChildren();
+        searchCount.textContent = `${searchResults.length}件のセリフが見つかりました。`;
+        searchResultsList.hidden = searchResults.length === 0;
+        searchEmpty.hidden = searchResults.length !== 0;
+        searchInput.setAttribute("aria-expanded", "true");
+        searchInput.removeAttribute("aria-activedescendant");
+        searchDropdown.hidden = false;
+
+        searchResults.forEach((result, index) => {
+          const option = document.createElement("li");
+          option.id = `search-option-${index}`;
+          option.className = "search-option";
+          option.setAttribute("role", "option");
+          option.setAttribute("aria-selected", "false");
+
+          const heading = document.createElement("span");
+          heading.className = "search-result-heading";
+          const title = document.createElement("span");
+          title.className = "search-result-title";
+          title.textContent = result.title;
+          const time = document.createElement("span");
+          time.className = "search-result-time";
+          time.textContent = formatTimestamp(result.seconds);
+          heading.append(title, time);
+
+          const quote = document.createElement("span");
+          quote.className = "search-result-quote";
+          appendSearchHighlight(quote, result.quote, query);
+          option.append(heading, quote);
+          option.addEventListener("mousedown", (event) => event.preventDefault());
+          option.addEventListener("click", () => selectSearchResult(index));
+          searchResultsList.append(option);
+        });
+      }
+
+      function selectSearchResult(index) {
+        const result = searchResults[index];
+        if (!result) return;
+        const video = videos.find((item) => item.id === result.collectionId);
+        const entry = video?.quotes.find((item) => item.id === result.quoteId);
+        if (!video || !entry) {
+          updateSearchResults();
+          return;
+        }
+        closeSearchSuggestions();
+        selectVideo(video.id);
+        seekTo(entry.seconds, video.id);
+      }
+
+      function handleSearchKeydown(event) {
+        if (event.key === "Escape") {
+          if (!searchDropdown.hidden) {
+            event.preventDefault();
+            closeSearchSuggestions();
+          }
+          return;
+        }
+
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          if (!normalizeSearchText(searchInput.value).text) return;
+          if (searchDropdown.hidden) updateSearchResults();
+          if (searchResults.length === 0) return;
+          event.preventDefault();
+          const direction = event.key === "ArrowDown" ? 1 : -1;
+          activeSearchIndex = activeSearchIndex < 0
+            ? (direction > 0 ? 0 : searchResults.length - 1)
+            : (activeSearchIndex + direction + searchResults.length) % searchResults.length;
+          updateActiveSearchOption();
+          return;
+        }
+
+        if (event.key === "Enter" && normalizeSearchText(searchInput.value).text) {
+          if (searchDropdown.hidden) updateSearchResults();
+          if (searchResults.length > 0) {
+            event.preventDefault();
+            selectSearchResult(activeSearchIndex < 0 ? 0 : activeSearchIndex);
+          }
+        }
+      }
+
+      function setSaveStatus(message, isError = false) {
+        saveStatus.textContent = message;
+        if (isError) saveStatus.setAttribute("data-error", "true");
+        else saveStatus.removeAttribute("data-error");
+      }
+
+      function saveCollection() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+          setSaveStatus("変更をこのブラウザーに保存しました。");
+        } catch (error) {
+          setSaveStatus("保存できませんでした。ブラウザーのストレージ設定をご確認ください。", true);
+          console.error("Could not save the video collection to localStorage.", error);
+        }
+        if (searchInput.value.trim()) updateSearchResults();
+        return !saveStatus.hasAttribute("data-error");
+      }
+
+      function setDataStatus(message, isError = false) {
+        dataStatus.textContent = message;
+        if (isError) dataStatus.setAttribute("data-error", "true");
+        else dataStatus.removeAttribute("data-error");
+      }
+
+      function countQuotes(collection) {
+        return collection.reduce((count, video) => count + video.quotes.length, 0);
+      }
+
+      function validateImportPayload(payload) {
+        const errors = [];
+        const importedVideos = [];
+        const seenVideoIds = new Set();
+        const seenYouTubeIds = new Set();
+
+        if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+          return { videos: [], errors: ["JSONの最上位はオブジェクトである必要があります。"] };
+        }
+        if (payload.format !== EXPORT_FORMAT) errors.push("対応していないファイル形式です。");
+        if (payload.version !== EXPORT_VERSION) errors.push(`未対応のバージョンです（対応: ${EXPORT_VERSION}）。`);
+        if (typeof payload.exportedAt !== "string" || !Number.isFinite(Date.parse(payload.exportedAt))) {
+          errors.push("exportedAtが有効な日時ではありません。");
+        }
+        if (!Array.isArray(payload.videos)) {
+          errors.push("videosは配列である必要があります。");
+          return { videos: [], errors };
+        }
+
+        payload.videos.forEach((source, videoIndex) => {
+          if (!source || typeof source !== "object" || Array.isArray(source)) {
+            errors.push(`videos[${videoIndex}]の形式が正しくありません。`);
+            return;
+          }
+
+          let valid = true;
+          if (typeof source.id !== "string" || !source.id.trim()) {
+            errors.push(`videos[${videoIndex}].idが空か不正です。`);
+            valid = false;
+          } else if (seenVideoIds.has(source.id)) {
+            errors.push(`videos[${videoIndex}].idが重複しています。`);
+            valid = false;
+          } else {
+            seenVideoIds.add(source.id);
+          }
+
+          if (typeof source.title !== "string" || !source.title.trim() || source.title.length > 100) {
+            errors.push(`videos[${videoIndex}].titleは1〜100文字で入力してください。`);
+            valid = false;
+          }
+
+          const videoId = typeof source.videoId === "string" ? source.videoId : "";
+          const parsedVideoId = typeof source.url === "string" ? parseYouTubeVideoId(source.url) : null;
+          if (!VIDEO_ID_PATTERN.test(videoId) || parsedVideoId !== videoId) {
+            errors.push(`videos[${videoIndex}]のYouTube URLまたは動画IDが不正か一致しません。`);
+            valid = false;
+          } else if (seenYouTubeIds.has(videoId)) {
+            errors.push(`videos[${videoIndex}]のYouTube動画が重複しています。`);
+            valid = false;
+          } else {
+            seenYouTubeIds.add(videoId);
+          }
+
+          if (!Array.isArray(source.quotes)) {
+            errors.push(`videos[${videoIndex}].quotesは配列である必要があります。`);
+            valid = false;
+          }
+
+          const seenQuoteIds = new Set();
+          const quotes = [];
+          if (Array.isArray(source.quotes)) {
+            source.quotes.forEach((entry, quoteIndex) => {
+              if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}]の形式が正しくありません。`);
+                valid = false;
+                return;
+              }
+
+              let quoteValid = true;
+              if (typeof entry.id !== "string" || !entry.id.trim()) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].idが空か不正です。`);
+                quoteValid = false;
+              } else if (seenQuoteIds.has(entry.id)) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].idが重複しています。`);
+                quoteValid = false;
+              } else {
+                seenQuoteIds.add(entry.id);
+              }
+              const seconds = typeof entry.seconds === "string" ? parseTimestamp(entry.seconds) : entry.seconds;
+              if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].secondsは0以上の秒数または有効な時刻で入力してください。`);
+                quoteValid = false;
+              }
+              if (typeof entry.quote !== "string" || !entry.quote.trim() || entry.quote.length > 300) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].quoteは1〜300文字で入力してください。`);
+                quoteValid = false;
+              }
+              if (quoteValid) quotes.push({ id: entry.id, seconds, quote: entry.quote });
+              else valid = false;
+            });
+          }
+
+          if (valid) {
+            importedVideos.push({
+              id: source.id,
+              videoId,
+              url: source.url,
+              title: source.title,
+              quotes
+            });
+          }
+        });
+
+        return { videos: importedVideos, errors };
+      }
+
+      function quoteSignature(seconds, quote) {
+        return `${seconds}\u0000${quote}`;
+      }
+
+      function takeUniqueId(preferredId, usedIds) {
+        let id = preferredId;
+        while (!id || usedIds.has(id)) id = createId();
+        usedIds.add(id);
+        return id;
+      }
+
+      function appendImportedVideos(currentVideos, importedVideos) {
+        const mergedVideos = currentVideos.map((video) => ({
+          ...video,
+          quotes: video.quotes.map((entry) => ({ ...entry }))
+        }));
+        const videosByYouTubeId = new Map(mergedVideos.map((video) => [video.videoId, video]));
+        const usedVideoIds = new Set(mergedVideos.map((video) => video.id));
+        let addedVideos = 0;
+        let addedQuotes = 0;
+        let mergedExistingVideos = 0;
+        let skippedDuplicateQuotes = 0;
+
+        importedVideos.forEach((source) => {
+          let target = videosByYouTubeId.get(source.videoId);
+          if (!target) {
+            const usedQuoteIds = new Set();
+            const signatures = new Set();
+            const quotes = [];
+            source.quotes.forEach((entry) => {
+              const signature = quoteSignature(entry.seconds, entry.quote);
+              if (signatures.has(signature)) {
+                skippedDuplicateQuotes += 1;
+                return;
+              }
+              signatures.add(signature);
+              quotes.push({
+                id: takeUniqueId(entry.id, usedQuoteIds),
+                seconds: entry.seconds,
+                quote: entry.quote
+              });
+            });
+            target = {
+              ...source,
+              id: takeUniqueId(source.id, usedVideoIds),
+              quotes
+            };
+            mergedVideos.push(target);
+            videosByYouTubeId.set(target.videoId, target);
+            addedVideos += 1;
+            addedQuotes += quotes.length;
+            return;
+          }
+
+          mergedExistingVideos += 1;
+          const usedQuoteIds = new Set(target.quotes.map((entry) => entry.id));
+          const signatures = new Set(target.quotes.map((entry) => quoteSignature(entry.seconds, entry.quote)));
+          source.quotes.forEach((entry) => {
+            const signature = quoteSignature(entry.seconds, entry.quote);
+            if (signatures.has(signature)) {
+              skippedDuplicateQuotes += 1;
+              return;
+            }
+            signatures.add(signature);
+            target.quotes.push({
+              id: takeUniqueId(entry.id, usedQuoteIds),
+              seconds: entry.seconds,
+              quote: entry.quote
+            });
+            addedQuotes += 1;
+          });
+        });
+
+        return { videos: mergedVideos, addedVideos, addedQuotes, mergedExistingVideos, skippedDuplicateQuotes };
+      }
+
+      function exportCollection() {
+        try {
+          const payload = {
+            format: EXPORT_FORMAT,
+            version: EXPORT_VERSION,
+            exportedAt: new Date().toISOString(),
+            videos: videos.map((video) => ({
+              id: video.id,
+              videoId: video.videoId,
+              url: video.url,
+              title: video.title,
+              quotes: video.quotes.map((entry) => ({
+                id: entry.id,
+                seconds: entry.seconds,
+                quote: entry.quote
+              }))
+            }))
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          const date = payload.exportedAt.slice(0, 10);
+          link.href = objectUrl;
+          link.download = `Timestamp-Manager-${date}.json`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(objectUrl), 0);
+          setDataStatus(`書き出しを開始しました（動画${videos.length}本・セリフ${countQuotes(videos)}件）。`);
+        } catch (error) {
+          setDataStatus("データを書き出せませんでした。ブラウザーの設定をご確認ください。", true);
+          console.error("Could not export the video collection.", error);
+        }
+      }
+
+      async function importCollectionFile(file) {
+        let text;
+        try {
+          text = await file.text();
+        } catch (error) {
+          setDataStatus("読み込みを拒否しました（エラー1件: ファイルを読み取れません）。既存データは変更されていません。", true);
+          console.error("Could not read the selected collection file.", error);
+          return;
+        }
+
+        let payload;
+        try {
+          payload = JSON.parse(text);
+        } catch (error) {
+          setDataStatus("読み込みを拒否しました（エラー1件: JSON形式が正しくありません）。既存データは変更されていません。", true);
+          console.error("The selected collection file is not valid JSON.", error);
+          return;
+        }
+
+        const validation = validateImportPayload(payload);
+        if (validation.errors.length > 0) {
+          const details = validation.errors.slice(0, 3).join(" ");
+          const remaining = validation.errors.length > 3 ? ` ほか${validation.errors.length - 3}件。` : "";
+          setDataStatus(`読み込みを拒否しました（エラー${validation.errors.length}件）。${details}${remaining}既存データは変更されていません。`, true);
+          return;
+        }
+
+        const mode = importModeSelect.value;
+        if (mode !== "replace" && mode !== "append") {
+          setDataStatus("読み込みを拒否しました（エラー1件: 読み込み方法が不正です）。既存データは変更されていません。", true);
+          return;
+        }
+        const importedQuoteCount = countQuotes(validation.videos);
+        const confirmation = mode === "replace"
+          ? `動画${validation.videos.length}本・セリフ${importedQuoteCount}件を読み込み、現在のコレクションを上書きします。続行しますか？`
+          : `動画${validation.videos.length}本・セリフ${importedQuoteCount}件を追加します。同じ動画IDは既存動画へ統合し、同じ時刻・本文のセリフはスキップします。続行しますか？`;
+        if (!window.confirm(confirmation)) {
+          setDataStatus("読み込みをキャンセルしました。既存データに変更はありません。");
+          return;
+        }
+
+        const previousSelectedVideo = getSelectedVideo();
+        let nextVideos;
+        let appendSummary = null;
+        if (mode === "append") {
+          appendSummary = appendImportedVideos(videos, validation.videos);
+          nextVideos = appendSummary.videos;
+        } else {
+          nextVideos = validation.videos.map((video) => ({
+            ...video,
+            quotes: video.quotes.map((entry) => ({ ...entry }))
+          }));
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextVideos));
+        } catch (error) {
+          setSaveStatus("保存できませんでした。ブラウザーのストレージ設定をご確認ください。", true);
+          setDataStatus("読み込みを適用できませんでした（エラー1件）。既存データは変更されていません。", true);
+          console.error("Could not persist the imported video collection.", error);
+          return;
+        }
+
+        const oldSelectedId = selectedVideoId;
+        const nextSelectedVideoId = mode === "append" && nextVideos.some((video) => video.id === oldSelectedId)
+          ? oldSelectedId
+          : (nextVideos[0]?.id ?? null);
+        const nextSelectedVideo = nextVideos.find((video) => video.id === nextSelectedVideoId) || null;
+        if (player && (!previousSelectedVideo || !nextSelectedVideo ||
+            previousSelectedVideo.id !== nextSelectedVideo.id ||
+            previousSelectedVideo.videoId !== nextSelectedVideo.videoId)) {
+          destroyPlayer();
+        }
+        if (editingVideoId) cancelVideoEdit();
+        if (editingQuoteId) cancelQuoteEdit();
+
+        videos = nextVideos;
+        selectedVideoId = nextSelectedVideoId;
+        setSaveStatus("読み込みデータをこのブラウザーに保存しました。");
+        renderVideoList();
+        renderSelectedVideo();
+        updateSearchResults();
+
+        if (appendSummary) {
+          setDataStatus(`読み込み完了: 動画${appendSummary.addedVideos}本・セリフ${appendSummary.addedQuotes}件を追加、既存動画${appendSummary.mergedExistingVideos}本に統合、重複セリフ${appendSummary.skippedDuplicateQuotes}件をスキップしました（エラー0件）。`);
+        } else {
+          setDataStatus(`読み込み完了: 上書きして動画${nextVideos.length}本・セリフ${countQuotes(nextVideos)}件を読み込みました（エラー0件）。`);
+        }
+      }
+
+      function isValidStoredVideo(video) {
+        return Boolean(video && typeof video.id === "string" && typeof video.title === "string" &&
+          video.title.trim() && typeof video.url === "string" && VIDEO_ID_PATTERN.test(video.videoId) &&
+          Array.isArray(video.quotes) && video.quotes.every((quote) =>
+            quote && typeof quote.id === "string" && Number.isFinite(quote.seconds) &&
+            quote.seconds >= 0 && typeof quote.quote === "string" && quote.quote.trim()
+          ));
+      }
+
+      function loadCollection() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === null) return;
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed) || !parsed.every(isValidStoredVideo) ||
+              new Set(parsed.map((video) => video.id)).size !== parsed.length ||
+              new Set(parsed.map((video) => video.videoId)).size !== parsed.length) {
+            throw new Error("Saved video collection has an invalid format.");
+          }
+          videos = parsed;
+          selectedVideoId = videos[0]?.id ?? null;
+          setSaveStatus("保存済みコレクションを読み込みました。");
+        } catch (error) {
+          setSaveStatus("保存データを読み込めませんでした。内容を確認してください。", true);
+          console.error("Could not load the video collection from localStorage.", error);
+        }
+      }
+
+      function getSelectedVideo() {
+        return videos.find((video) => video.id === selectedVideoId) || null;
+      }
+
+      function renderVideoList() {
+        videoList.replaceChildren();
+        videoCount.textContent = `${videos.length}本`;
+
+        if (videos.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.textContent = "まだ動画がありません。上のフォームからYouTube動画を追加してください。";
+          videoList.append(empty);
+          return;
+        }
+
+        videos.forEach((video) => {
+          const item = document.createElement("li");
+          item.className = "collection-item";
+
+          const selectButton = document.createElement("button");
+          selectButton.className = "collection-select";
+          selectButton.type = "button";
+          selectButton.setAttribute("aria-pressed", String(video.id === selectedVideoId));
+          selectButton.setAttribute("aria-label", `${video.title}を選択`);
+
+          const thumbnail = document.createElement("img");
+          thumbnail.className = "thumbnail";
+          thumbnail.src = `https://img.youtube.com/vi/${video.videoId}/mqdefault.jpg`;
+          thumbnail.alt = "";
+          thumbnail.loading = "lazy";
+          thumbnail.onerror = () => { thumbnail.hidden = true; };
+
+          const meta = document.createElement("span");
+          meta.className = "collection-meta";
+          const title = document.createElement("span");
+          title.className = "collection-title";
+          title.textContent = video.title;
+          const subtitle = document.createElement("span");
+          subtitle.className = "collection-subtitle";
+          subtitle.textContent = `${video.quotes.length}件のセリフ`;
+          meta.append(title, subtitle);
+          selectButton.append(thumbnail, meta);
+          selectButton.addEventListener("click", () => selectVideo(video.id));
+
+          const actions = document.createElement("span");
+          actions.className = "collection-actions";
+          const editButton = document.createElement("button");
+          editButton.className = "button";
+          editButton.type = "button";
+          editButton.textContent = "編集";
+          editButton.setAttribute("aria-label", `${video.title}を編集`);
+          editButton.addEventListener("click", () => startVideoEdit(video.id));
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "button button-danger";
+          deleteButton.type = "button";
+          deleteButton.textContent = "削除";
+          deleteButton.setAttribute("aria-label", `${video.title}をコレクションから削除`);
+          deleteButton.addEventListener("click", () => deleteVideo(video.id));
+          actions.append(editButton, deleteButton);
+
+          item.append(selectButton, actions);
+          videoList.append(item);
+        });
+      }
+
+      function renderQuoteList(video) {
+        quoteList.replaceChildren();
+        quoteCount.textContent = `${video.quotes.length}件`;
+
+        if (video.quotes.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.textContent = "この動画にはまだタイムスタンプがありません。再生時間とセリフを追加してください。";
+          quoteList.append(empty);
+          return;
+        }
+
+        video.quotes.slice().sort((left, right) => left.seconds - right.seconds).forEach((entry) => {
+          const item = document.createElement("li");
+          item.className = "quote-item";
+
+          const selectButton = document.createElement("button");
+          selectButton.className = "quote-select";
+          selectButton.type = "button";
+          selectButton.setAttribute("aria-label", `${formatTimestamp(entry.seconds)}から再生: ${entry.quote}`);
+          const time = document.createElement("span");
+          time.className = "quote-time";
+          time.textContent = formatTimestamp(entry.seconds);
+          const text = document.createElement("span");
+          text.className = "quote-text";
+          text.textContent = entry.quote;
+          selectButton.append(time, text);
+          selectButton.addEventListener("click", () => seekTo(entry.seconds, video.id));
+
+          const actions = document.createElement("span");
+          actions.className = "quote-actions";
+          const editButton = document.createElement("button");
+          editButton.className = "button";
+          editButton.type = "button";
+          editButton.textContent = "編集";
+          editButton.setAttribute("aria-label", `「${entry.quote}」を編集`);
+          editButton.addEventListener("click", () => startQuoteEdit(video.id, entry.id));
+          const deleteButton = document.createElement("button");
+          deleteButton.className = "button button-danger";
+          deleteButton.type = "button";
+          deleteButton.textContent = "削除";
+          deleteButton.setAttribute("aria-label", `「${entry.quote}」を削除`);
+          deleteButton.addEventListener("click", () => deleteQuote(video.id, entry.id));
+          actions.append(editButton, deleteButton);
+
+          item.append(selectButton, actions);
+          quoteList.append(item);
+        });
+      }
+
+      function renderSelectedVideo() {
+        const video = getSelectedVideo();
+        detailEmpty.hidden = Boolean(video);
+        selectedVideoPanel.hidden = !video;
+        if (!video) {
+          destroyPlayer();
+          return;
+        }
+
+        selectedTitle.textContent = video.title;
+        videoLink.href = `https://www.youtube.com/watch?v=${video.videoId}`;
+        renderQuoteList(video);
+        ensurePlayer(video);
+      }
+
+      function selectVideo(id) {
+        if (selectedVideoId !== id) {
+          pendingSeek = null;
+          if (editingQuoteId) cancelQuoteEdit();
+        }
+        selectedVideoId = id;
+        videoError.textContent = "";
+        renderVideoList();
+        renderSelectedVideo();
+      }
+
+      function startVideoEdit(id) {
+        const video = videos.find((item) => item.id === id);
+        if (!video) return;
+        editingVideoId = id;
+        videoUrlInput.value = video.url;
+        videoTitleInput.value = video.title;
+        videoSubmit.textContent = "変更を保存";
+        videoCancel.hidden = false;
+        videoError.textContent = "";
+        videoUrlInput.focus();
+      }
+
+      function cancelVideoEdit() {
+        editingVideoId = null;
+        videoForm.reset();
+        videoSubmit.textContent = "動画を追加";
+        videoCancel.hidden = true;
+        videoError.textContent = "";
+      }
+
+      function startQuoteEdit(videoId, quoteId) {
+        const video = videos.find((item) => item.id === videoId);
+        const entry = video?.quotes.find((item) => item.id === quoteId);
+        if (!entry || selectedVideoId !== videoId) return;
+        editingQuoteId = quoteId;
+        editingQuoteVideoId = videoId;
+        timestampInput.value = formatTimestamp(entry.seconds);
+        quoteInput.value = entry.quote;
+        quoteSubmit.textContent = "変更を保存";
+        quoteCancel.hidden = false;
+        quoteError.textContent = "";
+        timestampInput.focus();
+      }
+
+      function cancelQuoteEdit() {
+        editingQuoteId = null;
+        editingQuoteVideoId = null;
+        quoteForm.reset();
+        quoteSubmit.textContent = "セリフを追加";
+        quoteCancel.hidden = true;
+        quoteError.textContent = "";
+      }
+
+      function deleteVideo(id) {
+        const video = videos.find((item) => item.id === id);
+        if (!video || !window.confirm(`「${video.title}」と登録済みのセリフを削除しますか？`)) return;
+        if (editingVideoId === id) cancelVideoEdit();
+        if (editingQuoteVideoId === id) cancelQuoteEdit();
+        videos = videos.filter((item) => item.id !== id);
+        if (selectedVideoId === id) selectedVideoId = null;
+        saveCollection();
+        renderVideoList();
+        renderSelectedVideo();
+      }
+
+      function deleteQuote(videoId, quoteId) {
+        const video = videos.find((item) => item.id === videoId);
+        const entry = video?.quotes.find((item) => item.id === quoteId);
+        if (!video || !entry || !window.confirm("このセリフを削除しますか？")) return;
+        if (editingQuoteId === quoteId && editingQuoteVideoId === videoId) cancelQuoteEdit();
+        video.quotes = video.quotes.filter((item) => item.id !== quoteId);
+        saveCollection();
+        renderVideoList();
+        renderQuoteList(video);
+      }
+
+      function createPlayerPlaceholder() {
+        const placeholder = document.createElement("div");
+        placeholder.id = "youtube-player";
+        playerHost.replaceChildren(placeholder);
+      }
+
+      function destroyPlayer() {
+        if (player) player.destroy();
+        player = null;
+        playerVideoId = null;
+        playerReady = false;
+        pendingSeek = null;
+        playerErrorCode = null;
+        playerHost.replaceChildren();
+      }
+
+      function ensurePlayer(video) {
+        if (player && playerVideoId === video.id) return;
+        if (player) {
+          player.destroy();
+          player = null;
+          playerReady = false;
+        }
+        if (playerVideoId !== video.id) {
+          playerVideoId = video.id;
+          playerReady = false;
+          pendingSeek = null;
+          playerErrorCode = null;
+          createPlayerPlaceholder();
+        }
+        if (!youtubeApiReady) {
+          playerStatus.removeAttribute("data-error");
+          playerStatus.textContent = "YouTubeプレーヤーを読み込んでいます…";
+          return;
+        }
+
+        const requestedVideoId = video.id;
+        const playerVars = { playsinline: 1, rel: 0 };
+        const origin = window.location.origin;
+        if (origin && origin !== "null" && /^https?:\/\//i.test(origin)) {
+          playerVars.origin = origin;
+        }
+
+        playerStatus.removeAttribute("data-error");
+        playerStatus.textContent = "動画プレーヤーを準備しています…";
+        player = new YT.Player("youtube-player", {
+          videoId: video.videoId,
+          playerVars,
+          events: {
+            onReady(event) {
+              if (selectedVideoId !== requestedVideoId || playerVideoId !== requestedVideoId) return;
+              player = event.target;
+              playerReady = true;
+              playerErrorCode = null;
+              playerStatus.removeAttribute("data-error");
+              playerStatus.textContent = "動画プレーヤーの準備ができました。";
+              if (pendingSeek && pendingSeek.videoId === requestedVideoId) {
+                const seconds = pendingSeek.seconds;
+                pendingSeek = null;
+                seekTo(seconds, requestedVideoId);
+              }
+            },
+            onError(event) {
+              if (selectedVideoId !== requestedVideoId || playerVideoId !== requestedVideoId) return;
+              playerReady = false;
+              playerErrorCode = Number(event.data);
+              if (Number(event.data) === 153) {
+                playerStatus.setAttribute("data-error", "true");
+                playerStatus.textContent = "YouTubeエラー153（HTTPリファラーなし）です。index.htmlをfile://で直接開かず、プロジェクトフォルダーで `python -m http.server 8000` を実行して http://localhost:8000 を開いてください。代わりに `npx serve .` を実行し、表示されたlocalhost URLを開くこともできます。";
+                return;
+              }
+              playerStatus.removeAttribute("data-error");
+              playerStatus.textContent = `動画を再生できませんでした (エラー ${event.data})。`;
+            }
+          }
+        });
+      }
+
+      function seekTo(seconds, videoId) {
+        if (selectedVideoId !== videoId) return;
+        if (playerErrorCode !== null) return;
+        if (!playerReady || !player) {
+          pendingSeek = { videoId, seconds };
+          playerStatus.textContent = "プレーヤーの準備ができ次第、選択した位置から再生します。";
+          return;
+        }
+        player.seekTo(seconds, true);
+        player.playVideo();
+        playerStatus.textContent = `${formatTimestamp(seconds)}から再生しています。`;
+      }
+
+      videoForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        videoError.textContent = "";
+        const title = videoTitleInput.value.trim();
+        const youtubeId = parseYouTubeVideoId(videoUrlInput.value);
+        if (!youtubeId) {
+          videoError.textContent = "有効なYouTubeのURLまたは11文字の動画IDを入力してください。";
+          videoUrlInput.focus();
+          return;
+        }
+        if (!title) {
+          videoError.textContent = "動画タイトルを入力してください。";
+          videoTitleInput.focus();
+          return;
+        }
+
+        const editingVideo = editingVideoId ? videos.find((video) => video.id === editingVideoId) : null;
+        if (editingVideoId && !editingVideo) {
+          cancelVideoEdit();
+          videoError.textContent = "編集対象の動画が見つかりません。";
+          return;
+        }
+
+        const duplicate = videos.find((video) =>
+          video.videoId === youtubeId && video.id !== editingVideoId
+        );
+        if (duplicate) {
+          if (editingVideo) {
+            videoError.textContent = "変更先の動画はすでにコレクションに登録されています。URLは変更されませんでした。";
+            return;
+          }
+          if (editingQuoteId) cancelQuoteEdit();
+          selectedVideoId = duplicate.id;
+          videoError.textContent = "この動画はすでに登録されています。既存の動画を表示しました。";
+          renderVideoList();
+          renderSelectedVideo();
+          return;
+        }
+
+        if (editingVideo) {
+          const videoIdChanged = editingVideo.videoId !== youtubeId;
+          editingVideo.title = title;
+          editingVideo.videoId = youtubeId;
+          editingVideo.url = `https://www.youtube.com/watch?v=${youtubeId}`;
+          if (videoIdChanged && selectedVideoId === editingVideo.id) destroyPlayer();
+          cancelVideoEdit();
+          saveCollection();
+          renderVideoList();
+          renderSelectedVideo();
+          return;
+        }
+
+        if (editingQuoteId) cancelQuoteEdit();
+        const video = {
+          id: createId(),
+          videoId: youtubeId,
+          url: `https://www.youtube.com/watch?v=${youtubeId}`,
+          title,
+          quotes: []
+        };
+        videos.push(video);
+        selectedVideoId = video.id;
+        videoForm.reset();
+        saveCollection();
+        renderVideoList();
+        renderSelectedVideo();
+      });
+
+      videoCancel.addEventListener("click", cancelVideoEdit);
+
+      quoteForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const video = getSelectedVideo();
+        if (!video) return;
+        const seconds = parseTimestamp(timestampInput.value);
+        const quote = quoteInput.value.trim();
+        if (seconds === null) {
+          quoteError.textContent = "時間を「分:秒」または0以上の秒数で入力してください。";
+          timestampInput.focus();
+          return;
+        }
+        if (!quote) {
+          quoteError.textContent = "セリフを入力してください。";
+          quoteInput.focus();
+          return;
+        }
+
+        quoteError.textContent = "";
+        if (editingQuoteId) {
+          if (editingQuoteVideoId !== video.id) {
+            cancelQuoteEdit();
+            return;
+          }
+          const entry = video.quotes.find((item) => item.id === editingQuoteId);
+          if (!entry) {
+            cancelQuoteEdit();
+            quoteError.textContent = "編集対象のセリフが見つかりません。";
+            return;
+          }
+          entry.seconds = seconds;
+          entry.quote = quote;
+          cancelQuoteEdit();
+        } else {
+          video.quotes.push({ id: createId(), seconds, quote });
+          quoteForm.reset();
+        }
+        saveCollection();
+        renderVideoList();
+        renderQuoteList(video);
+        timestampInput.focus();
+      });
+
+      quoteCancel.addEventListener("click", cancelQuoteEdit);
+
+      exportButton.addEventListener("click", exportCollection);
+      importButton.addEventListener("click", () => {
+        setDataStatus("読み込むJSONファイルを選択してください。");
+        importFileInput.click();
+      });
+      importFileInput.addEventListener("change", async () => {
+        const file = importFileInput.files?.[0];
+        importFileInput.value = "";
+        if (file) await importCollectionFile(file);
+      });
+
+      searchInput.addEventListener("input", updateSearchResults);
+      searchInput.addEventListener("focus", () => {
+        if (normalizeSearchText(searchInput.value).text) updateSearchResults();
+      });
+      searchInput.addEventListener("keydown", handleSearchKeydown);
+
+      loadCollection();
+      renderVideoList();
+      renderSelectedVideo();
+
+      window.onYouTubeIframeAPIReady = function () {
+        youtubeApiReady = true;
+        const video = getSelectedVideo();
+        if (video) ensurePlayer(video);
+      };
+
+      const youtubeApi = document.createElement("script");
+      youtubeApi.src = "https://www.youtube.com/iframe_api";
+      youtubeApi.async = true;
+      youtubeApi.onerror = () => {
+        if (getSelectedVideo()) playerStatus.textContent = "YouTubeプレーヤーを読み込めませんでした。インターネット接続をご確認ください。";
+      };
+      document.head.append(youtubeApi);
+    </script>
+  </body>
+</html>
