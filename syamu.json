@@ -1,7 +1,7 @@
 {
   "format": "video-quote-collection",
   "version": 1,
-  "exportedAt": "2026-12-09T15:25:20.790Z",
+  "exportedAt": "2026-12-10T05:25:09.099Z",
   "videos": [
     {
       "id": "792dadd2-22af-4530-920d-4802eef51b65",
@@ -12,152 +12,176 @@
         {
           "id": "e79fd8e2-5429-4911-80b4-8880074dc335",
           "seconds": 628,
-          "quote": "食品レビュー復活おめでとう"
+          "original": "食品レビュー復活おめでとう",
+          "reading": "しょくひんれびゅーふっかつおめでとう"
         },
         {
           "id": "955b7ee3-0a55-45b8-80af-4bc68e09e37d",
           "seconds": 1582,
-          "quote": "ラッキーセブン"
+          "original": "ラッキーセブン",
+          "reading": "らっきーせぶん"
         },
         {
           "id": "0bd5625b-77da-4a82-87ff-6f8916493809",
           "seconds": 17263,
-          "quote": "開かないじゃないかよ！"
+          "original": "開かないじゃないかよ！",
+          "reading": ""
         },
         {
           "id": "6d73d14c-be66-4b64-97f9-2ad1f969ce50",
           "seconds": 2341,
-          "quote": "めちゃめちゃ美味いやんこれ"
+          "original": "めちゃめちゃ美味いやんこれ",
+          "reading": "めちゃめちゃうまいやんこれ"
         },
         {
           "id": "ae9c1756-02db-4d08-a4bb-6650f530e841",
           "seconds": 4672,
-          "quote": "カメラアングルチェンジ"
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
         },
         {
           "id": "62636c41-210e-4bac-816c-91d4bbe9015a",
           "seconds": 4689,
-          "quote": "EMIAL(イーミアル)"
+          "original": "EMIAL(イーミアル)",
+          "reading": "いーみある"
         },
         {
           "id": "9f9f0766-86f5-4c92-9519-1410664c735f",
           "seconds": 4716,
-          "quote": "笑みある時間を(おかし)"
+          "original": "笑みある時間を(おかし)",
+          "reading": "えみあるおかし"
         },
         {
           "id": "4819146c-1d39-43aa-953c-5b77fa7c88a5",
           "seconds": 2296,
-          "quote": "プルプルルルルルルル"
+          "original": "プルプルルルルルルル",
+          "reading": "ぷるぷるるるるるるる"
         },
         {
           "id": "6e96cdb8-1414-4ce7-b05b-090da246e9d0",
           "seconds": 6637,
-          "quote": "あはん"
+          "original": "あはん",
+          "reading": "あはん"
         },
         {
           "id": "81036eb0-9442-4c3c-b655-19e9d46a08bc",
           "seconds": 6695,
-          "quote": "コーディング"
+          "original": "コーディング",
+          "reading": "こーでぃんぐ"
         },
         {
           "id": "7a84606e-c95d-4263-bed9-64553c0e35b9",
           "seconds": 6835,
-          "quote": "おいしいけどおいしい"
+          "original": "おいしいけどおいしい",
+          "reading": "おいしいけどおいしい"
         },
         {
           "id": "ced6ef2d-fa93-43a8-ad3b-f403a070529b",
           "seconds": 8771,
-          "quote": "サインズ"
+          "original": "サインズ",
+          "reading": "さいんず"
         },
         {
           "id": "48f6f336-510f-4ec7-a0c5-af014181e9a6",
           "seconds": 9591,
-          "quote": "チキン…ちゃうわ…カツ…え？"
+          "original": "チキン…ちゃうわ…カツ…え？",
+          "reading": "ちきん…ちゃうわ…かつ…え？"
         },
         {
           "id": "4ef34104-b9f3-4757-a345-939778942f82",
           "seconds": 9576,
-          "quote": "マクロナウロ"
+          "original": "マクロナウロ",
+          "reading": "まくろなうろ"
         },
         {
           "id": "7f2c3e78-c78b-4ef3-a476-3dcac97d8650",
           "seconds": 9671,
-          "quote": "とんかつマックブーグー！"
+          "original": "とんかつマックブーグー！",
+          "reading": "とんかつまっくぶーぐー"
         },
         {
           "id": "b2b80cf5-7d70-4a61-9ab0-1eff515da247",
           "seconds": 9882,
-          "quote": "ドイツ語"
+          "original": "ドイツ語",
+          "reading": "どいつご"
         },
         {
           "id": "2cbe4058-0180-4d9c-b6b0-d88e69dc0c10",
           "seconds": 9994,
-          "quote": "まったく"
+          "original": "まったく",
+          "reading": "まったく"
         },
         {
           "id": "3c4f1306-4a10-4a5e-9a63-4cc56644f344",
           "seconds": 11480,
-          "quote": "これから買いに行ってくるぜ！ロッテリア"
-        },
-        {
-          "id": "6bff80c7-0d2a-422d-983c-e73c80b77f9a",
-          "seconds": 14493,
-          "quote": "口の中が弾けて"
+          "original": "これから買いに行ってくるぜ！ロッテリア",
+          "reading": "これからかいにいってくるぜ"
         },
         {
           "id": "5795cbb5-6dc6-4d21-91d4-cbff2f8f1311",
           "seconds": 14533,
-          "quote": "塩"
+          "original": "塩検出",
+          "reading": "しおけんしゅつ"
         },
         {
           "id": "ff5eae85-691b-431c-a332-d84343812ba3",
           "seconds": 14875,
-          "quote": "物体X"
+          "original": "物体X",
+          "reading": "ぶったいえっくす"
         },
         {
           "id": "851e96c3-2ef7-49ab-b652-6976c8b2904a",
           "seconds": 14894,
-          "quote": "もう二度と冷凍食品の餃子を買ってやるものか"
+          "original": "もう二度と冷凍食品の餃子を買ってやるものか",
+          "reading": ""
         },
         {
           "id": "be972986-450b-47f8-8bf6-f4c5655a99a2",
           "seconds": 14977,
-          "quote": "水餃子(みずぎょうざ)"
+          "original": "水餃子(みずぎょうざ)",
+          "reading": ""
         },
         {
           "id": "2738b6d6-afd3-4e5e-b99b-1d78e75ebfb1",
           "seconds": 15016,
-          "quote": "味はそんなに期待してなかったんだけど"
+          "original": "味はそんなに期待してなかったんだけど",
+          "reading": ""
         },
         {
           "id": "f159f504-7762-41f4-8453-67c2e33d32bc",
           "seconds": 15127,
-          "quote": "結構いっぱい油入れちゃったんで"
+          "original": "結構いっぱい油入れちゃったんで(答え合わせ)",
+          "reading": "けっこういっぱいあぶらいれちゃったんで"
         },
         {
           "id": "9205a7da-2e06-47ee-8384-0ca28339b671",
           "seconds": 15395,
-          "quote": "ちょっと自信がない方はね、俺みたいに絶対失敗すると思うんでね"
+          "original": "ちょっと自信がない方はね、俺みたいに絶対失敗すると思うんで調理に",
+          "reading": "ちょっとじしんがないかたはね"
         },
         {
           "id": "45af0fd7-b263-4086-8ce6-7c02657fe87e",
           "seconds": 15490,
-          "quote": "説明書をよく読んでから作りましょう"
+          "original": "説明書をよく読んでから作りましょう",
+          "reading": ""
         },
         {
           "id": "0dc66587-29f3-433b-84f0-f4049de7f811",
           "seconds": 15544,
-          "quote": "もう二度と冷凍食品の餃子は買いません"
+          "original": "もう二度と冷凍食品の餃子は買いません",
+          "reading": ""
         },
         {
           "id": "a03159cb-648c-4dc1-8143-5a7fb87eb539",
           "seconds": 16001,
-          "quote": "よし1分追加しまーす"
+          "original": "よし1分追加しまーす",
+          "reading": ""
         },
         {
           "id": "34e82d7d-3ff2-4fa7-9200-3ea40cf749c5",
           "seconds": 16060,
-          "quote": "はなかっぱ"
+          "original": "はなかっぱ",
+          "reading": ""
         }
       ]
     },
@@ -170,7 +194,8 @@
         {
           "id": "79e39e0d-7da5-4798-bcc6-86960e8fd424",
           "seconds": 50,
-          "quote": "参加者は誰一人来ませんでした"
+          "original": "参加者は誰一人来ませんでした",
+          "reading": "さんかしゃはだれひとりきませんでした"
         }
       ]
     }
