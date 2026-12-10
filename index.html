@@ -278,7 +278,7 @@
                   </div>
                   <div class="field">
                     <label for="quote-reading">読み（ひらがな）</label>
-                    <input id="quote-reading" type="text" maxlength="300" placeholder="ひらがなで入力" autocomplete="off" required>
+                    <input id="quote-reading" type="text" maxlength="300" placeholder="ひらがなで入力（省略可）" autocomplete="off">
                   </div>
                   <div class="quote-form-actions">
                     <button id="quote-submit" class="button button-primary" type="submit">タイムスタンプを追加</button>
@@ -870,7 +870,7 @@
                 errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].originalは1〜300文字で入力してください。`);
                 quoteValid = false;
               }
-              if (!isLegacyQuote && !readingIsValid(reading)) {
+              if (!isLegacyQuote && reading !== "" && !readingIsValid(reading)) {
                 errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].readingはひらがなで入力してください。`);
                 quoteValid = false;
               }
@@ -1569,7 +1569,7 @@
           quoteOriginalInput.focus();
           return;
         }
-        if (!readingIsValid(reading)) {
+        if (reading && !readingIsValid(reading)) {
           quoteError.textContent = "読みをひらがなで入力してください。";
           quoteReadingInput.focus();
           return;
