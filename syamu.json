@@ -1,7 +1,7 @@
 {
   "format": "video-quote-collection",
   "version": 1,
-  "exportedAt": "2026-12-10T05:25:09.099Z",
+  "exportedAt": "2026-12-10T06:08:35.064Z",
   "videos": [
     {
       "id": "792dadd2-22af-4530-920d-4802eef51b65",
@@ -25,7 +25,7 @@
           "id": "0bd5625b-77da-4a82-87ff-6f8916493809",
           "seconds": 17263,
           "original": "開かないじゃないかよ！",
-          "reading": ""
+          "reading": "あかないじゃないかよ"
         },
         {
           "id": "6d73d14c-be66-4b64-97f9-2ad1f969ce50",
@@ -133,19 +133,19 @@
           "id": "851e96c3-2ef7-49ab-b652-6976c8b2904a",
           "seconds": 14894,
           "original": "もう二度と冷凍食品の餃子を買ってやるものか",
-          "reading": ""
+          "reading": "もうにどとれいとうしょくひんのぎょうざをかってやるものか"
         },
         {
           "id": "be972986-450b-47f8-8bf6-f4c5655a99a2",
           "seconds": 14977,
           "original": "水餃子(みずぎょうざ)",
-          "reading": ""
+          "reading": "みずぎょうざ"
         },
         {
           "id": "2738b6d6-afd3-4e5e-b99b-1d78e75ebfb1",
           "seconds": 15016,
           "original": "味はそんなに期待してなかったんだけど",
-          "reading": ""
+          "reading": "あじはそんなにきたいしてなかったんだけど"
         },
         {
           "id": "f159f504-7762-41f4-8453-67c2e33d32bc",
@@ -163,25 +163,25 @@
           "id": "45af0fd7-b263-4086-8ce6-7c02657fe87e",
           "seconds": 15490,
           "original": "説明書をよく読んでから作りましょう",
-          "reading": ""
+          "reading": "せつめいしょをよくよんでからつくりましょう"
         },
         {
           "id": "0dc66587-29f3-433b-84f0-f4049de7f811",
           "seconds": 15544,
           "original": "もう二度と冷凍食品の餃子は買いません",
-          "reading": ""
+          "reading": "もうにどとれいとうしょくひんのぎょうざはかいません"
         },
         {
           "id": "a03159cb-648c-4dc1-8143-5a7fb87eb539",
           "seconds": 16001,
           "original": "よし1分追加しまーす",
-          "reading": ""
+          "reading": "よしいっぷんついかしまーす"
         },
         {
           "id": "34e82d7d-3ff2-4fa7-9200-3ea40cf749c5",
           "seconds": 16060,
           "original": "はなかっぱ",
-          "reading": ""
+          "reading": "はなかっぱ"
         }
       ]
     },
