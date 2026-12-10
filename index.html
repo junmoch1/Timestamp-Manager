@@ -123,7 +123,7 @@
       .quote-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
       .quote-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
       .quote-section-heading h3 { margin: 0; font-size: 15px; }
-      .quote-form { display: grid; grid-template-columns: minmax(105px, .55fr) minmax(0, 1.35fr) minmax(0, 1.1fr) auto; align-items: end; gap: 10px; }
+      .quote-form { display: grid; grid-template-columns: 1fr; align-items: end; gap: 10px; }
       .quote-form .field + .field { margin-top: 0; }
       .quote-form .button { white-space: nowrap; }
       .quote-form-actions { display: flex; gap: 7px; }
@@ -171,9 +171,6 @@
         .workspace { grid-template-columns: minmax(240px, .85fr) minmax(0, 1.3fr); gap: 12px; }
         .search-area { grid-column: 2; }
         .panel { padding: 18px; }
-        .quote-form { grid-template-columns: minmax(100px, .7fr) minmax(0, 1.3fr); }
-        .quote-form .button { grid-column: 1 / -1; width: 100%; }
-        .quote-form-actions { grid-column: 1 / -1; }
       }
 
       @media (max-width: 700px) {
