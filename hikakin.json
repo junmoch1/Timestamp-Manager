@@ -1,7 +1,7 @@
 {
   "format": "video-quote-collection",
   "version": 1,
-  "exportedAt": "2026-12-09T15:35:47.784Z",
+  "exportedAt": "2026-12-10T13:19:12.143Z",
   "videos": [
     {
       "id": "12323d85-e60e-4b2e-85e8-5f121f07908d",
@@ -12,12 +12,14 @@
         {
           "id": "c9d71242-39f5-4d3c-9586-30376bfc5ec9",
           "seconds": 1276,
-          "quote": "メッサムラムラ"
+          "original": "メッサムラムラ",
+          "reading": "めっさむらむら"
         },
         {
           "id": "8d3460ba-dd04-4eaa-b3f1-7a8bb2dd08a0",
           "seconds": 1164,
-          "quote": "ムラムラムラムラ"
+          "original": "ムラムラムラムラ",
+          "reading": "むらむらむらむら"
         }
       ]
     },
@@ -30,7 +32,8 @@
         {
           "id": "0fff5ff2-2f45-44c5-b00e-4479a8f8f99f",
           "seconds": 285,
-          "quote": "4545"
+          "original": "4545",
+          "reading": "よんごーよんごー"
         }
       ]
     },
@@ -43,7 +46,8 @@
         {
           "id": "da0794fe-5ec8-4ae9-9a3e-9d28a9f7d713",
           "seconds": 753,
-          "quote": "パンパンパンパンパンパン！パンパン！スーパーパンパンボム"
+          "original": "パンパンパンパンパンパン！パンパン！スーパーパンパンボム",
+          "reading": "ぱんぱんぱんぱんぱんぱんぱんぱんすーぱーぱんぱんぼむ"
         }
       ]
     },
@@ -56,7 +60,8 @@
         {
           "id": "00abb547-066c-441b-a92f-f45daa3dd3c6",
           "seconds": 573,
-          "quote": "ムクムクムクムク"
+          "original": "ムクムクムクムク",
+          "reading": "むくむくむくむく"
         }
       ]
     },
@@ -69,7 +74,8 @@
         {
           "id": "16f1edb0-c735-4b14-8320-cadee80fd23d",
           "seconds": 579,
-          "quote": "ローション！？"
+          "original": "ローション！？",
+          "reading": "ろーしょん"
         }
       ]
     },
@@ -82,7 +88,8 @@
         {
           "id": "dde60232-68da-4941-90f3-67d84a1eb4a4",
           "seconds": 173,
-          "quote": "タタナイ！"
+          "original": "タタナイ！",
+          "reading": "たたない"
         }
       ]
     }
