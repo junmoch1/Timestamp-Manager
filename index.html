@@ -42,10 +42,9 @@
       h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); letter-spacing: -.045em; line-height: 1.15; }
       .intro-copy { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 
-      .search-area { position: relative; z-index: 5; margin-bottom: 20px; }
+      .search-area { position: relative; z-index: 5; }
       .search-area label { margin-bottom: 8px; }
       .search-input { min-height: 46px !important; padding: 0 14px 0 42px !important; border-radius: 12px !important; box-shadow: 0 8px 26px rgb(34 47 86 / 6%); }
-      .search-icon { position: absolute; top: 36px; left: 14px; color: var(--muted); font-size: 16px; pointer-events: none; }
       .search-dropdown { position: absolute; top: 100%; right: 0; left: 0; z-index: 10; max-height: 380px; margin-top: 6px; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); box-shadow: 0 18px 48px rgb(24 33 60 / 18%); }
       .search-count { margin: 0; padding: 11px 14px 8px; color: var(--muted); font-size: 11px; }
       .search-results { max-height: 330px; margin: 0; padding: 0 7px 7px; overflow: auto; list-style: none; }
@@ -57,7 +56,15 @@
       .search-result-quote { display: block; color: var(--muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
       .search-highlight { border-radius: 2px; color: #382aa2; background: #e7e2ff; font-weight: 750; }
       .search-empty { margin: 0; padding: 8px 14px 14px; color: var(--muted); font-size: 12px; }
-      .workspace { display: grid; grid-template-columns: minmax(270px, .8fr) minmax(0, 1.65fr); align-items: start; gap: 18px; }
+      .reading-index { max-height: min(62vh, 680px); margin-top: 20px; padding-top: 16px; overflow-y: auto; border-top: 1px solid var(--border); }
+      .reading-index h3 { margin: 0 0 10px; font-size: 14px; }
+      .reading-group + .reading-group { margin-top: 14px; }
+      .reading-group h4 { margin: 0 0 6px; color: var(--accent); font-size: 12px; }
+      .reading-group-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+      .reading-entry { width: 100%; padding: 8px 9px; border: 0; border-radius: 8px; color: inherit; background: transparent; text-align: left; }
+      .reading-entry:hover { background: #f2f0ff; }
+      .reading-entry { overflow-wrap: anywhere; font-size: 12px; }
+      .workspace { display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.65fr) minmax(230px, .8fr); align-items: start; gap: 18px; }
       .panel { min-width: 0; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 16px 45px rgb(34 47 86 / 7%); }
       .panel-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
       .icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: var(--accent); background: #eeecff; font-size: 18px; }
@@ -116,7 +123,7 @@
       .quote-section { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
       .quote-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
       .quote-section-heading h3 { margin: 0; font-size: 15px; }
-      .quote-form { display: grid; grid-template-columns: minmax(120px, .65fr) minmax(0, 1.6fr) auto; align-items: end; gap: 10px; }
+      .quote-form { display: grid; grid-template-columns: minmax(105px, .55fr) minmax(0, 1.35fr) minmax(0, 1.1fr) auto; align-items: end; gap: 10px; }
       .quote-form .field + .field { margin-top: 0; }
       .quote-form .button { white-space: nowrap; }
       .quote-form-actions { display: flex; gap: 7px; }
@@ -153,6 +160,7 @@
       body.dark .collection-select[aria-pressed="true"] { background: #2d2947; }
       body.dark .search-option:hover, body.dark .search-option[aria-selected="true"] { background: #2d2947; }
       body.dark .search-highlight { color: #f1edff; background: #514887; }
+      body.dark .reading-entry:hover { background: #2d2947; }
       body.dark .button { color: #e9edfa; }
       body.dark .button-primary { color: #17152a; }
       body.dark .button-danger, body.dark .form-error, body.dark #player-status[data-error="true"], body.dark .status[data-error="true"] { color: #ff9da9; }
@@ -161,8 +169,9 @@
       @media (max-width: 900px) {
         body { padding: 28px 16px; }
         .workspace { grid-template-columns: minmax(240px, .85fr) minmax(0, 1.3fr); gap: 12px; }
+        .search-area { grid-column: 2; }
         .panel { padding: 18px; }
-        .quote-form { grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr); }
+        .quote-form { grid-template-columns: minmax(100px, .7fr) minmax(0, 1.3fr); }
         .quote-form .button { grid-column: 1 / -1; width: 100%; }
         .quote-form-actions { grid-column: 1 / -1; }
       }
@@ -170,6 +179,7 @@
       @media (max-width: 700px) {
         .header { margin-bottom: 28px; }
         .workspace { grid-template-columns: 1fr; }
+        .search-area { grid-column: auto; }
         .empty-detail { min-height: 240px; }
         .quote-form { grid-template-columns: 1fr; }
         .quote-form .button { grid-column: auto; }
@@ -194,17 +204,6 @@
         <p class="intro-copy"></p>
       </section>
 
-      <section class="search-area" aria-label="セリフ検索">
-        <label for="quote-search">セリフを検索</label>
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="quote-search" class="search-input" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-results" placeholder="セリフの一部を入力…" autocomplete="off">
-        <div id="search-dropdown" class="search-dropdown" hidden>
-          <p id="search-count" class="search-count" role="status" aria-live="polite"></p>
-          <ul id="search-results" class="search-results" role="listbox" aria-label="検索候補"></ul>
-          <p id="search-empty" class="search-empty" hidden>一致するセリフはありません。</p>
-        </div>
-      </section>
-
       <section class="workspace" aria-label="動画コレクション">
         <aside class="panel" aria-labelledby="collection-title">
           <div class="panel-heading">
@@ -223,7 +222,7 @@
               <option value="append">既存データに追加</option>
             </select>
           </div>
-          <p class="data-help">追加では動画IDが同じ動画にセリフを統合し、同じ時刻・本文のセリフはスキップします。</p>
+          <p class="data-help">追加では動画IDが同じ動画にタイムスタンプを統合し、同じ時刻・原文・読みの項目はスキップします。</p>
           <p id="data-status" class="data-status" role="status" aria-live="polite"></p>
           <form id="video-form" novalidate>
             <div class="field">
@@ -276,11 +275,15 @@
                     <input id="timestamp" type="text" inputmode="numeric" placeholder="00:00:00" autocomplete="off" required>
                   </div>
                   <div class="field">
-                    <label for="quote">セリフ</label>
-                    <input id="quote" type="text" maxlength="300" placeholder="ここにテキストを入力" autocomplete="off" required>
+                    <label for="quote-original">原文</label>
+                    <input id="quote-original" type="text" maxlength="300" placeholder="タイムスタンプの原文" autocomplete="off" required>
+                  </div>
+                  <div class="field">
+                    <label for="quote-reading">読み（ひらがな）</label>
+                    <input id="quote-reading" type="text" maxlength="300" placeholder="ひらがなで入力" autocomplete="off" required>
                   </div>
                   <div class="quote-form-actions">
-                    <button id="quote-submit" class="button button-primary" type="submit">セリフを追加</button>
+                    <button id="quote-submit" class="button button-primary" type="submit">タイムスタンプを追加</button>
                     <button id="quote-cancel" class="button" type="button" hidden>キャンセル</button>
                   </div>
                 </div>
@@ -289,6 +292,16 @@
               <ul id="quote-list" class="quote-list" aria-label="この動画のセリフ一覧"></ul>
             </section>
           </div>
+        </section>
+        <section class="search-area panel" aria-label="セリフ検索">
+          <label for="quote-search">セリフを検索</label>
+          <input id="quote-search" class="search-input" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="search-results" placeholder="検索" autocomplete="off">
+          <div id="search-dropdown" class="search-dropdown" hidden>
+            <p id="search-count" class="search-count" role="status" aria-live="polite"></p>
+            <ul id="search-results" class="search-results" role="listbox" aria-label="検索候補"></ul>
+            <p id="search-empty" class="search-empty" hidden>一致するセリフはありません。</p>
+          </div>
+          <div id="reading-index" class="reading-index" aria-label="セリフ一覧"></div>
         </section>
       </section>
       <section class="reset-section" aria-labelledby="reset-heading">
@@ -309,9 +322,9 @@
           </li>
         </ul>
         <p id="sample-status" class="data-status" role="status" aria-live="polite"></p>
-        <p class="sample-help"></p>
+        <p class="sample-help">同じフォルダーのJSONファイルを読み込みます。読み込み方法は上部の設定に従い、上書き時は確認が表示されます。</p>
       </section>
-      <footer><p>タイムスタンプはブラウザー内に保存されます。YouTube動画の再生にはインターネット接続が必要です。</p></footer>
+      <footer><p>コレクションとセリフはこのブラウザー内に保存されます。YouTube動画の再生にはインターネット接続が必要です。</p></footer>
     </main>
 
     <script>
@@ -339,6 +352,7 @@
       const searchCount = document.querySelector("#search-count");
       const searchResultsList = document.querySelector("#search-results");
       const searchEmpty = document.querySelector("#search-empty");
+      const readingIndex = document.querySelector("#reading-index");
       const detailEmpty = document.querySelector("#detail-empty");
       const selectedVideoPanel = document.querySelector("#selected-video");
       const selectedTitle = document.querySelector("#selected-title");
@@ -347,7 +361,8 @@
       const playerStatus = document.querySelector("#player-status");
       const quoteForm = document.querySelector("#quote-form");
       const timestampInput = document.querySelector("#timestamp");
-      const quoteInput = document.querySelector("#quote");
+      const quoteOriginalInput = document.querySelector("#quote-original");
+      const quoteReadingInput = document.querySelector("#quote-reading");
       const quoteError = document.querySelector("#quote-error");
       const quoteSubmit = document.querySelector("#quote-submit");
       const quoteCancel = document.querySelector("#quote-cancel");
@@ -366,6 +381,20 @@
       let editingQuoteVideoId = null;
       let searchResults = [];
       let activeSearchIndex = -1;
+      const READING_GROUPS = [
+        { label: "あ行", characters: "あいうえおぁぃぅぇぉ" },
+        { label: "か行", characters: "かきくけこがぎぐげごゕ" },
+        { label: "さ行", characters: "さしすせそざじずぜぞ" },
+        { label: "た行", characters: "たちつてとだぢづでど" },
+        { label: "な行", characters: "なにぬねの" },
+        { label: "は行", characters: "はひふへほばびぶべぼぱぴぷぺぽ" },
+        { label: "ま行", characters: "まみむめも" },
+        { label: "や行", characters: "やゆよゃゅょ" },
+        { label: "ら行", characters: "らりるれろ" },
+        { label: "わ行", characters: "わゐゑをゎ" },
+        { label: "読み未設定", characters: "" },
+        { label: "その他", characters: "" }
+      ];
 
       function createId() {
         return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -464,8 +493,14 @@
               pendingSpace = null;
             }
             const lowered = character.toLowerCase();
-            text += lowered;
-            for (let offset = 0; offset < lowered.length; offset += 1) {
+            const normalizedCharacter = Array.from(lowered, (part) => {
+              const codePoint = part.codePointAt(0);
+              return codePoint >= 0x30a1 && codePoint <= 0x30f6
+                ? String.fromCodePoint(codePoint - 0x60)
+                : part;
+            }).join("");
+            text += normalizedCharacter;
+            for (let offset = 0; offset < normalizedCharacter.length; offset += 1) {
               ranges.push([index, end]);
             }
           }
@@ -507,19 +542,28 @@
         }
       }
 
+      function readingIsValid(reading) {
+        return typeof reading === "string" && reading.trim().length > 0 &&
+          /^[\p{Script=Hiragana}ー\s、。！？「」『』（）…・]+$/u.test(reading);
+      }
+
       function collectSearchResults(query) {
         const normalizedQuery = normalizeSearchText(query).text;
         if (!normalizedQuery) return [];
         const results = [];
         videos.forEach((video) => {
           video.quotes.slice().sort((left, right) => left.seconds - right.seconds).forEach((entry) => {
-            if (normalizeSearchText(entry.quote).text.includes(normalizedQuery)) {
+            const originalMatches = normalizeSearchText(entry.original).text.includes(normalizedQuery);
+            const readingMatches = normalizeSearchText(entry.reading).text.includes(normalizedQuery);
+            if (originalMatches || readingMatches) {
               results.push({
                 collectionId: video.id,
                 quoteId: entry.id,
                 title: video.title,
                 seconds: entry.seconds,
-                quote: entry.quote
+                original: entry.original,
+                reading: entry.reading,
+                matchedField: originalMatches ? "original" : "reading"
               });
             }
           });
@@ -586,10 +630,20 @@
           time.textContent = formatTimestamp(result.seconds);
           heading.append(title, time);
 
-          const quote = document.createElement("span");
-          quote.className = "search-result-quote";
-          appendSearchHighlight(quote, result.quote, query);
-          option.append(heading, quote);
+          const original = document.createElement("span");
+          original.className = "search-result-quote";
+          appendSearchHighlight(original, result.original, result.matchedField === "original" ? query : "");
+          option.append(heading, original);
+          if (result.reading) {
+            const reading = document.createElement("span");
+            reading.className = "search-result-quote";
+            reading.textContent = `読み: ${result.reading}`;
+            if (result.matchedField === "reading") {
+              reading.replaceChildren(document.createTextNode("読み: "));
+              appendSearchHighlight(reading, result.reading, query);
+            }
+            option.append(reading);
+          }
           option.addEventListener("mousedown", (event) => event.preventDefault());
           option.addEventListener("click", () => selectSearchResult(index));
           searchResultsList.append(option);
@@ -656,6 +710,7 @@
           console.error("Could not save the video collection to localStorage.", error);
         }
         if (searchInput.value.trim()) updateSearchResults();
+        renderReadingIndex();
         return !saveStatus.hasAttribute("data-error");
       }
 
@@ -667,6 +722,62 @@
 
       function countQuotes(collection) {
         return collection.reduce((count, video) => count + video.quotes.length, 0);
+      }
+
+      function getReadingGroup(reading) {
+        const firstCharacter = Array.from(reading.trim())[0];
+        if (!firstCharacter) return "読み未設定";
+        return READING_GROUPS.find((group) => group.characters.includes(firstCharacter))?.label || "その他";
+      }
+
+      function renderReadingIndex() {
+        readingIndex.replaceChildren();
+        const groupedEntries = new Map(READING_GROUPS.map((group) => [group.label, []]));
+
+        videos.forEach((video) => {
+          video.quotes.forEach((entry) => {
+            const group = getReadingGroup(entry.reading);
+            groupedEntries.get(group).push({ video, entry });
+          });
+        });
+
+        const heading = document.createElement("h3");
+        heading.textContent = "セリフ一覧";
+        readingIndex.append(heading);
+
+        READING_GROUPS.forEach((group) => {
+          const groupEntries = groupedEntries.get(group.label);
+          if (groupEntries.length === 0) return;
+          groupEntries.sort((left, right) =>
+            left.entry.reading.localeCompare(right.entry.reading, "ja") ||
+            left.entry.original.localeCompare(right.entry.original, "ja") ||
+            left.video.title.localeCompare(right.video.title, "ja")
+          );
+
+          const section = document.createElement("section");
+          section.className = "reading-group";
+          const groupHeading = document.createElement("h4");
+          groupHeading.textContent = group.label;
+          const list = document.createElement("ul");
+          list.className = "reading-group-list";
+          groupEntries.forEach(({ video, entry }) => {
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+            button.className = "reading-entry";
+            button.type = "button";
+            button.setAttribute("aria-label", `${entry.original}（${video.title}）`);
+            button.textContent = entry.original;
+            button.addEventListener("click", () => {
+              closeSearchSuggestions();
+              selectVideo(video.id);
+              seekTo(entry.seconds, video.id);
+            });
+            item.append(button);
+            list.append(item);
+          });
+          section.append(groupHeading, list);
+          readingIndex.append(section);
+        });
       }
 
       function validateImportPayload(payload) {
@@ -752,11 +863,18 @@
                 errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].secondsは0以上の秒数または有効な時刻で入力してください。`);
                 quoteValid = false;
               }
-              if (typeof entry.quote !== "string" || !entry.quote.trim() || entry.quote.length > 300) {
-                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].quoteは1〜300文字で入力してください。`);
+              const original = typeof entry.original === "string" ? entry.original : entry.quote;
+              const reading = typeof entry.reading === "string" ? entry.reading : "";
+              const isLegacyQuote = typeof entry.original !== "string" && typeof entry.quote === "string";
+              if (typeof original !== "string" || !original.trim() || original.length > 300) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].originalは1〜300文字で入力してください。`);
                 quoteValid = false;
               }
-              if (quoteValid) quotes.push({ id: entry.id, seconds, quote: entry.quote });
+              if (!isLegacyQuote && !readingIsValid(reading)) {
+                errors.push(`videos[${videoIndex}].quotes[${quoteIndex}].readingはひらがなで入力してください。`);
+                quoteValid = false;
+              }
+              if (quoteValid) quotes.push({ id: entry.id, seconds, original, reading });
               else valid = false;
             });
           }
@@ -775,8 +893,8 @@
         return { videos: importedVideos, errors };
       }
 
-      function quoteSignature(seconds, quote) {
-        return `${seconds}\u0000${quote}`;
+      function quoteSignature(seconds, entry) {
+        return `${seconds}\u0000${entry.original}\u0000${entry.reading}`;
       }
 
       function takeUniqueId(preferredId, usedIds) {
@@ -805,7 +923,7 @@
             const signatures = new Set();
             const quotes = [];
             source.quotes.forEach((entry) => {
-              const signature = quoteSignature(entry.seconds, entry.quote);
+              const signature = quoteSignature(entry.seconds, entry);
               if (signatures.has(signature)) {
                 skippedDuplicateQuotes += 1;
                 return;
@@ -814,7 +932,8 @@
               quotes.push({
                 id: takeUniqueId(entry.id, usedQuoteIds),
                 seconds: entry.seconds,
-                quote: entry.quote
+                original: entry.original,
+                reading: entry.reading
               });
             });
             target = {
@@ -831,9 +950,9 @@
 
           mergedExistingVideos += 1;
           const usedQuoteIds = new Set(target.quotes.map((entry) => entry.id));
-          const signatures = new Set(target.quotes.map((entry) => quoteSignature(entry.seconds, entry.quote)));
+          const signatures = new Set(target.quotes.map((entry) => quoteSignature(entry.seconds, entry)));
           source.quotes.forEach((entry) => {
-            const signature = quoteSignature(entry.seconds, entry.quote);
+            const signature = quoteSignature(entry.seconds, entry);
             if (signatures.has(signature)) {
               skippedDuplicateQuotes += 1;
               return;
@@ -842,7 +961,8 @@
             target.quotes.push({
               id: takeUniqueId(entry.id, usedQuoteIds),
               seconds: entry.seconds,
-              quote: entry.quote
+              original: entry.original,
+              reading: entry.reading
             });
             addedQuotes += 1;
           });
@@ -865,7 +985,8 @@
               quotes: video.quotes.map((entry) => ({
                 id: entry.id,
                 seconds: entry.seconds,
-                quote: entry.quote
+                original: entry.original,
+                reading: entry.reading
               }))
             }))
           };
@@ -933,7 +1054,7 @@
         const importedQuoteCount = countQuotes(validation.videos);
         const confirmation = mode === "replace"
           ? `動画${validation.videos.length}本・セリフ${importedQuoteCount}件を読み込み、現在のコレクションを上書きします。続行しますか？`
-          : `動画${validation.videos.length}本・セリフ${importedQuoteCount}件を追加します。同じ動画IDは既存動画へ統合し、同じ時刻・本文のセリフはスキップします。続行しますか？`;
+          : `動画${validation.videos.length}本・タイムスタンプ${importedQuoteCount}件を追加します。同じ動画IDは既存動画へ統合し、同じ時刻・原文・読みの項目はスキップします。続行しますか？`;
         if (!window.confirm(confirmation)) {
           setDataStatus("読み込みをキャンセルしました。既存データに変更はありません。");
           return;
@@ -980,6 +1101,7 @@
         renderVideoList();
         renderSelectedVideo();
         updateSearchResults();
+        renderReadingIndex();
 
         if (appendSummary) {
           setDataStatus(`読み込み完了: 動画${appendSummary.addedVideos}本・セリフ${appendSummary.addedQuotes}件を追加、既存動画${appendSummary.mergedExistingVideos}本に統合、重複セリフ${appendSummary.skippedDuplicateQuotes}件をスキップしました（エラー0件）。`);
@@ -993,7 +1115,11 @@
           video.title.trim() && typeof video.url === "string" && VIDEO_ID_PATTERN.test(video.videoId) &&
           Array.isArray(video.quotes) && video.quotes.every((quote) =>
             quote && typeof quote.id === "string" && Number.isFinite(quote.seconds) &&
-            quote.seconds >= 0 && typeof quote.quote === "string" && quote.quote.trim()
+            quote.seconds >= 0 && (
+              (typeof quote.original === "string" && quote.original.trim() &&
+                (quote.reading === "" || readingIsValid(quote.reading))) ||
+              (typeof quote.quote === "string" && quote.quote.trim())
+            )
           ));
       }
 
@@ -1020,6 +1146,7 @@
         updateSearchResults();
         renderVideoList();
         renderSelectedVideo();
+        renderReadingIndex();
         setSaveStatus("コレクションを初期状態に戻しました。");
         setDataStatus("動画とタイムスタンプをすべて削除しました。");
       }
@@ -1034,7 +1161,15 @@
               new Set(parsed.map((video) => video.videoId)).size !== parsed.length) {
             throw new Error("Saved video collection has an invalid format.");
           }
-          videos = parsed;
+          videos = parsed.map((video) => ({
+            ...video,
+            quotes: video.quotes.map((entry) => ({
+              id: entry.id,
+              seconds: entry.seconds,
+              original: typeof entry.original === "string" ? entry.original : entry.quote,
+              reading: typeof entry.reading === "string" ? entry.reading : ""
+            }))
+          }));
           selectedVideoId = videos[0]?.id ?? null;
           setSaveStatus("保存済みコレクションを読み込みました。");
         } catch (error) {
@@ -1116,7 +1251,7 @@
         if (video.quotes.length === 0) {
           const empty = document.createElement("li");
           empty.className = "empty-state";
-          empty.textContent = "この動画にはまだタイムスタンプがありません。再生時間とセリフを追加してください。";
+          empty.textContent = "この動画にはまだタイムスタンプがありません。再生時間・原文・読みを追加してください。";
           quoteList.append(empty);
           return;
         }
@@ -1128,13 +1263,13 @@
           const selectButton = document.createElement("button");
           selectButton.className = "quote-select";
           selectButton.type = "button";
-          selectButton.setAttribute("aria-label", `${formatTimestamp(entry.seconds)}から再生: ${entry.quote}`);
+          selectButton.setAttribute("aria-label", `${formatTimestamp(entry.seconds)}から再生: ${entry.original}`);
           const time = document.createElement("span");
           time.className = "quote-time";
           time.textContent = formatTimestamp(entry.seconds);
           const text = document.createElement("span");
           text.className = "quote-text";
-          text.textContent = entry.quote;
+          text.textContent = entry.original;
           selectButton.append(time, text);
           selectButton.addEventListener("click", () => seekTo(entry.seconds, video.id));
 
@@ -1144,13 +1279,13 @@
           editButton.className = "button";
           editButton.type = "button";
           editButton.textContent = "編集";
-          editButton.setAttribute("aria-label", `「${entry.quote}」を編集`);
+          editButton.setAttribute("aria-label", `「${entry.original}」を編集`);
           editButton.addEventListener("click", () => startQuoteEdit(video.id, entry.id));
           const deleteButton = document.createElement("button");
           deleteButton.className = "button button-danger";
           deleteButton.type = "button";
           deleteButton.textContent = "削除";
-          deleteButton.setAttribute("aria-label", `「${entry.quote}」を削除`);
+          deleteButton.setAttribute("aria-label", `「${entry.original}」を削除`);
           deleteButton.addEventListener("click", () => deleteQuote(video.id, entry.id));
           actions.append(editButton, deleteButton);
 
@@ -1212,7 +1347,8 @@
         editingQuoteId = quoteId;
         editingQuoteVideoId = videoId;
         timestampInput.value = formatTimestamp(entry.seconds);
-        quoteInput.value = entry.quote;
+        quoteOriginalInput.value = entry.original;
+        quoteReadingInput.value = entry.reading;
         quoteSubmit.textContent = "変更を保存";
         quoteCancel.hidden = false;
         quoteError.textContent = "";
@@ -1223,7 +1359,7 @@
         editingQuoteId = null;
         editingQuoteVideoId = null;
         quoteForm.reset();
-        quoteSubmit.textContent = "セリフを追加";
+        quoteSubmit.textContent = "タイムスタンプを追加";
         quoteCancel.hidden = true;
         quoteError.textContent = "";
       }
@@ -1331,6 +1467,10 @@
 
       function seekTo(seconds, videoId) {
         if (selectedVideoId !== videoId) return;
+        const scrollBehavior = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth";
+        playerHost.scrollIntoView({ behavior: scrollBehavior, block: "center" });
         if (playerErrorCode !== null) return;
         if (!playerReady || !player) {
           pendingSeek = { videoId, seconds };
@@ -1417,15 +1557,21 @@
         const video = getSelectedVideo();
         if (!video) return;
         const seconds = parseTimestamp(timestampInput.value);
-        const quote = quoteInput.value.trim();
+        const original = quoteOriginalInput.value.trim();
+        const reading = quoteReadingInput.value.trim();
         if (seconds === null) {
           quoteError.textContent = "時間を「分:秒」または0以上の秒数で入力してください。";
           timestampInput.focus();
           return;
         }
-        if (!quote) {
-          quoteError.textContent = "セリフを入力してください。";
-          quoteInput.focus();
+        if (!original) {
+          quoteError.textContent = "原文を入力してください。";
+          quoteOriginalInput.focus();
+          return;
+        }
+        if (!readingIsValid(reading)) {
+          quoteError.textContent = "読みをひらがなで入力してください。";
+          quoteReadingInput.focus();
           return;
         }
 
@@ -1442,10 +1588,11 @@
             return;
           }
           entry.seconds = seconds;
-          entry.quote = quote;
+          entry.original = original;
+          entry.reading = reading;
           cancelQuoteEdit();
         } else {
-          video.quotes.push({ id: createId(), seconds, quote });
+          video.quotes.push({ id: createId(), seconds, original, reading });
           quoteForm.reset();
         }
         saveCollection();
@@ -1497,6 +1644,7 @@
       loadCollection();
       renderVideoList();
       renderSelectedVideo();
+      renderReadingIndex();
 
       window.onYouTubeIframeAPIReady = function () {
         youtubeApiReady = true;
