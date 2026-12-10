@@ -4,7 +4,7 @@ YouTube動画のセリフやタイムスタンプを記録・管理するWebア�
 
 ## 公開サイト
 
-https://junmoch1.github.io/Timestamp-Manager
+https://junmoch1.github.io/Timestamp-Manager/
 
 ## 使い方
 
