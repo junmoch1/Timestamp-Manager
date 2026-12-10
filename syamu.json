@@ -1,7 +1,7 @@
 {
   "format": "video-quote-collection",
   "version": 1,
-  "exportedAt": "2026-12-10T06:27:40.953Z",
+  "exportedAt": "2026-12-10T13:13:12.796Z",
   "videos": [
     {
       "id": "792dadd2-22af-4530-920d-4802eef51b65",
@@ -29,13 +29,13 @@
         },
         {
           "id": "6d73d14c-be66-4b64-97f9-2ad1f969ce50",
-          "seconds": 2341,
+          "seconds": 2314,
           "original": "めちゃめちゃ美味いやんこれ",
           "reading": "めちゃめちゃうまいやんこれ"
         },
         {
           "id": "ae9c1756-02db-4d08-a4bb-6650f530e841",
-          "seconds": 4672,
+          "seconds": 4663,
           "original": "カメラアングルチェンジ",
           "reading": "かめらあんぐるちぇんじ"
         },
@@ -108,7 +108,7 @@
         {
           "id": "2cbe4058-0180-4d9c-b6b0-d88e69dc0c10",
           "seconds": 9994,
-          "original": "まったく",
+          "original": "まったく…",
           "reading": "まったく"
         },
         {
@@ -182,6 +182,210 @@
           "seconds": 16060,
           "original": "はなかっぱ",
           "reading": "はなかっぱ"
+        },
+        {
+          "id": "e24ef164-fe40-4e55-bbab-3cb84746e169",
+          "seconds": 17502,
+          "original": "国産じゃないのでちょっと心配",
+          "reading": "こくさんじゃないのでちょっとしんぱい"
+        },
+        {
+          "id": "51da3d76-8ce0-46ba-81be-2ef442acbb85",
+          "seconds": 5046,
+          "original": "email",
+          "reading": "いーめーる"
+        },
+        {
+          "id": "01d823a7-bda3-457e-b6b8-06ea79c83bc1",
+          "seconds": 5062,
+          "original": "女性が多いかな…女性が",
+          "reading": "じょせいがおおいかなじょせいが"
+        },
+        {
+          "id": "cfe3cd25-5798-4e1b-b5bf-73993df9df6c",
+          "seconds": 5120,
+          "original": "女性…で好きな人が多いやろな",
+          "reading": "じょせいですきなひとがおおいやろな"
+        },
+        {
+          "id": "30fbb3d3-2e03-4ed0-ae44-c4fca1b80fb6",
+          "seconds": 5181,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
+        },
+        {
+          "id": "6caed133-b51d-443d-a80a-2c7f1bb04da2",
+          "seconds": 5303,
+          "original": "賞味期限と製造固有記号",
+          "reading": "しょうみきげんとせいぞうこゆうきごう"
+        },
+        {
+          "id": "2c21a788-f9f3-4976-864b-10c06c5831cf",
+          "seconds": 5397,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
+        },
+        {
+          "id": "05f2b7e4-23f5-47ce-8891-89da3148dbdf",
+          "seconds": 5407,
+          "original": "doumo_game",
+          "reading": "どうもげーむ"
+        },
+        {
+          "id": "a8bc9ae5-a609-483b-80e9-b1a9c19b1146",
+          "seconds": 5577,
+          "original": "杉下右京",
+          "reading": "すぎしたうきょう"
+        },
+        {
+          "id": "2655594e-022b-4448-bc1b-c0aa9ccdcd6c",
+          "seconds": 5609,
+          "original": "特に女性",
+          "reading": "とくにじょせい"
+        },
+        {
+          "id": "20f103c5-5885-4e89-ab95-c2b4235ebe4a",
+          "seconds": 5714,
+          "original": "八重桜なかなか咲きませんけども",
+          "reading": "やえざくらなかなかさきませんけども"
+        },
+        {
+          "id": "82b86812-2991-4e06-9d0a-b78028da3cf1",
+          "seconds": 5719,
+          "original": "バットマン改",
+          "reading": "ばっとまんかい"
+        },
+        {
+          "id": "99c37700-93a7-4e2e-a87c-159f6e28efae",
+          "seconds": 5743,
+          "original": "ママ",
+          "reading": "まま"
+        },
+        {
+          "id": "171c07be-2d34-4594-94e5-56ab62dde404",
+          "seconds": 5771,
+          "original": "よっ！",
+          "reading": "よっ"
+        },
+        {
+          "id": "3856d305-1480-4651-8c2b-58c585b7eebd",
+          "seconds": 5895,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
+        },
+        {
+          "id": "a9d3abd1-cbf6-47a7-a091-3e131cfe25cf",
+          "seconds": 5983,
+          "original": "ごめんなさいね～",
+          "reading": "ごめんなさいね"
+        },
+        {
+          "id": "ac482946-b2f2-422b-9c84-9b65046502f9",
+          "seconds": 6039,
+          "original": "横っちょ",
+          "reading": "よこっちょ"
+        },
+        {
+          "id": "18835a9f-4aa3-4d42-91c6-3e73d08fefea",
+          "seconds": 6054,
+          "original": "バーコード",
+          "reading": "ばーこーど"
+        },
+        {
+          "id": "ff05f42f-71cd-46f1-bd67-fe516d9cc637",
+          "seconds": 6067,
+          "original": "お客様相談センター",
+          "reading": "おきゃくさまそうだんせんたー"
+        },
+        {
+          "id": "4a8bc44b-0b48-4350-bee0-8934163aea51",
+          "seconds": 6121,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
+        },
+        {
+          "id": "e259fb4a-94f0-4244-ac33-1acdbfdc6d5c",
+          "seconds": 6130,
+          "original": "はいはいどうもマッドーサー",
+          "reading": "はいはいどうもまっどーさー"
+        },
+        {
+          "id": "3254df78-030a-4c5b-a5de-ad0ffb99e8ac",
+          "seconds": 6272,
+          "original": "若い女性",
+          "reading": "わかいじょせい"
+        },
+        {
+          "id": "bffc331e-4375-45c8-a66a-8968dc2073bf",
+          "seconds": 6366,
+          "original": "アトピウム光線",
+          "reading": "あとぴうむこうせん"
+        },
+        {
+          "id": "b7bfa33e-3bf7-4391-80b6-907a04a17b84",
+          "seconds": 6457,
+          "original": "それで良しとしてくださいな",
+          "reading": "それでよしとしてくださいな"
+        },
+        {
+          "id": "46617608-8589-44ef-8938-4217032bbb5e",
+          "seconds": 6510,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
+        },
+        {
+          "id": "58982ad8-b54f-4eef-a7b4-9189d55d1f77",
+          "seconds": 6527,
+          "original": "doumo_game",
+          "reading": "どうもげーむ"
+        },
+        {
+          "id": "bc6edaf7-b43f-4dd7-afde-bd799d4ea0b9",
+          "seconds": 6587,
+          "original": "お客さま相談室",
+          "reading": "おきゃくさまそうだんしつ"
+        },
+        {
+          "id": "2e906168-0169-4e07-a0ff-2a6526346b83",
+          "seconds": 6879,
+          "original": "妹が入ってきましたから",
+          "reading": "いもうとがはいってきましたから"
+        },
+        {
+          "id": "9e322052-31ea-4a90-ae84-596d5b7ec1eb",
+          "seconds": 7095,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
+        },
+        {
+          "id": "3f4a30df-df5c-4750-ae20-f18dcff03be3",
+          "seconds": 7120,
+          "original": "朝のYoo！",
+          "reading": "あさのよー"
+        },
+        {
+          "id": "6477c99b-3bfe-4165-9069-60a5e8baf052",
+          "seconds": 7154,
+          "original": "横っちょ",
+          "reading": "よこっちょ"
+        },
+        {
+          "id": "10a07c61-30a0-4b1b-9b57-88241aa844ce",
+          "seconds": 7193,
+          "original": "右(も)のQRコード",
+          "reading": "ものきゅーあーるこーど"
+        },
+        {
+          "id": "fb67fe8e-129a-4032-9475-11fddcb7c1d8",
+          "seconds": 7240,
+          "original": "お客様相談室",
+          "reading": "おきゃくさまそうだんしつ"
+        },
+        {
+          "id": "07a57e8f-5974-4542-a20d-9315e16111ed",
+          "seconds": 7311,
+          "original": "カメラアングルチェンジ",
+          "reading": "かめらあんぐるちぇんじ"
         }
       ]
     },
@@ -196,6 +400,212 @@
           "seconds": 50,
           "original": "参加者は誰一人来ませんでした",
           "reading": "さんかしゃはだれひとりきませんでした"
+        },
+        {
+          "id": "a4c8a69a-5c07-408c-8b12-09ab4a75272e",
+          "seconds": 108,
+          "original": "今日の朝食はパン1枚！",
+          "reading": "きょうのちょうしょくはぱんいちまい"
+        },
+        {
+          "id": "6d08f175-43bc-4c7d-b79c-0ef64176f9ac",
+          "seconds": 980,
+          "original": "要介護っち",
+          "reading": "ようかいごっち"
+        },
+        {
+          "id": "f3775c92-51a0-4cca-9ced-75b1e8be505a",
+          "seconds": 1577,
+          "original": "ワタクシの自宅を後悔しようと思います",
+          "reading": "わたくしのじたくをこうかいしようとおもいます"
+        },
+        {
+          "id": "b7fd780e-653e-487e-88cf-70ad98bb479f",
+          "seconds": 1668,
+          "original": "はてなマークがあると思うので",
+          "reading": "はてなまーくがあるとおもうので"
+        },
+        {
+          "id": "65c5001a-d0e9-4287-b06d-2d609d876552",
+          "seconds": 1736,
+          "original": "妹(リモート)の部屋",
+          "reading": "いもうとのへや"
+        },
+        {
+          "id": "d0b02ab5-78c9-4fb3-b804-e7f6d7708134",
+          "seconds": 1820,
+          "original": "いつもの",
+          "reading": "いつもの"
+        },
+        {
+          "id": "55fc9b44-7e32-45b7-a9c9-c3cf5e466670",
+          "seconds": 1931,
+          "original": "確信が無いわ",
+          "reading": "かくしんがないわ"
+        },
+        {
+          "id": "f62148eb-125c-40b2-afe1-05a17e7904b7",
+          "seconds": 2199,
+          "original": "ブラウザー",
+          "reading": "ぶらうざー"
+        },
+        {
+          "id": "5b37bc40-f141-4393-a1e8-0dc672d0ef06",
+          "seconds": 2239,
+          "original": "オーバーグラス",
+          "reading": "おーばーぐらす"
+        },
+        {
+          "id": "725047d4-0922-46c6-9543-0abcb1366832",
+          "seconds": 2501,
+          "original": "ハマチャンホンポ",
+          "reading": "はまちゃんほんぽ"
+        },
+        {
+          "id": "286061b7-2ab1-4748-ad58-31c6b4a6e7b2",
+          "seconds": 2573,
+          "original": "Aの商品とBの商品",
+          "reading": "えーのしょうひんとびーのしょうひん"
+        }
+      ]
+    },
+    {
+      "id": "4ec43c27-38a4-4049-a19c-fb1dbc8fb92b",
+      "videoId": "EL0tbpdEg00",
+      "url": "https://www.youtube.com/watch?v=EL0tbpdEg00",
+      "title": "【syamu】和歌山旅行　パーフェクトパック 【コメ付き】",
+      "quotes": [
+        {
+          "id": "4c787623-6bfc-4c46-82e8-ae4f078b4b7f",
+          "seconds": 65,
+          "original": "もみあげ",
+          "reading": "もみあげ"
+        },
+        {
+          "id": "f76c3e72-254c-4ac1-b92d-207004c10949",
+          "seconds": 79,
+          "original": "ナチの滝",
+          "reading": "なちのたき"
+        },
+        {
+          "id": "cd0dca2f-7fb0-42d8-9094-d264e6afa89c",
+          "seconds": 106,
+          "original": "獰猛syamuさん",
+          "reading": "どうもうしゃむさん"
+        },
+        {
+          "id": "8e5f94ad-a6cf-4f61-803c-2b61eb3d09ab",
+          "seconds": 213,
+          "original": "STARTS",
+          "reading": "すたーつ"
+        },
+        {
+          "id": "3bf672c2-6b28-4ce0-b151-2ff658b137e4",
+          "seconds": 224,
+          "original": "第二の顔",
+          "reading": "だいにのかお"
+        },
+        {
+          "id": "7163639a-8c03-4391-8e6b-378758683caf",
+          "seconds": 200,
+          "original": "ちがうな…",
+          "reading": "ちがうな"
+        },
+        {
+          "id": "54f56f7a-ddb0-4580-8786-b67eea1e48ec",
+          "seconds": 346,
+          "original": "大阪と違って田舎",
+          "reading": "おおさかとちがっていなか"
+        },
+        {
+          "id": "5ae280cb-eff8-418c-b42d-8060ac0c3022",
+          "seconds": 466,
+          "original": "小岩井の純粋りんご",
+          "reading": "こいわいのじゅんすいりんご"
+        },
+        {
+          "id": "972f8cc6-a981-41b1-8eeb-bc91fb1cdf81",
+          "seconds": 552,
+          "original": "特に女性",
+          "reading": "とくにじょせい"
+        },
+        {
+          "id": "410788b2-f46c-47dd-93fb-ed61b9b4e08b",
+          "seconds": 606,
+          "original": "和歌山ラーメン",
+          "reading": "わかやまらーめん"
+        },
+        {
+          "id": "c7763339-9579-4cd4-81f7-d4a8aca7eb76",
+          "seconds": 714,
+          "original": "リアル天空の城らぷゅた",
+          "reading": "りあるてんくうのしろらぷゅた"
+        },
+        {
+          "id": "6b565502-7c85-4442-aab5-3931cbda52fe",
+          "seconds": 837,
+          "original": "ママー",
+          "reading": "ままー"
+        },
+        {
+          "id": "5b277a1d-0728-43e1-9473-a509df993b89",
+          "seconds": 867,
+          "original": "ねりねり",
+          "reading": "ねりねり"
+        },
+        {
+          "id": "2f991502-25b9-403e-af57-afe0b63f32b9",
+          "seconds": 954,
+          "original": "勉強していただきたい",
+          "reading": "べんきょうしていただきたい"
+        },
+        {
+          "id": "6c7005ed-7ae7-4c84-b53e-b32fa59761f3",
+          "seconds": 1055,
+          "original": "パンパン",
+          "reading": "ぱんぱん"
+        },
+        {
+          "id": "4c00fb05-0a82-4430-86d7-5831e4b9fb14",
+          "seconds": 1079,
+          "original": "腹八分目",
+          "reading": "はらはちぶめ"
+        },
+        {
+          "id": "69507def-69e2-4f95-b22e-a9eb6885d5ff",
+          "seconds": 1191,
+          "original": "腹八分目",
+          "reading": "はらはちぶめ"
+        },
+        {
+          "id": "0d9f0688-5b61-4223-b291-42fee542b3d0",
+          "seconds": 1311,
+          "original": "O型船",
+          "reading": "おーがたせん"
+        },
+        {
+          "id": "b3e257e7-f2b0-48a8-bb6b-a9d7b767ad3d",
+          "seconds": 1336,
+          "original": "もー🐄",
+          "reading": "もー"
+        },
+        {
+          "id": "1723f2a2-1d34-47f8-9a88-316f1a22d850",
+          "seconds": 1618,
+          "original": "いい感じでトラックが通り過ぎました",
+          "reading": "いいかんじでとらっくがとおりすぎました"
+        },
+        {
+          "id": "3b922d79-05fc-4d0e-a117-d0d8f3d4883c",
+          "seconds": 1745,
+          "original": "オムジェ",
+          "reading": "おむじぇ"
+        },
+        {
+          "id": "a478a3ac-8841-4287-b0c4-083a81144c4c",
+          "seconds": 1963,
+          "original": "樫野埼灯台",
+          "reading": "かしのざきとうだい"
         }
       ]
     }
